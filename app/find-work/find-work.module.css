@@ -1,8 +1,32 @@
-.findWorkPage {
+/* =========================================================
+   FIND WORK PAGE
+
+   PAGE ORDER:
+   1. Section 1
+   2. Banner 1
+   3. Section 2
+   4. Banner 2
+   5. Section 3
+
+   ANIMATION SYSTEM:
+   - CSS backgrounds remain static
+   - Desktop artwork reveals on scroll
+   - Banner artwork reveals on scroll
+   - Mobile flattened images reveal on scroll
+   ========================================================= */
+
+
+/* =========================================================
+   SECTION 1
+   Find Work heading + registration form
+   ========================================================= */
+
+.findWorkSectionOne {
   width: 100%;
   min-height: var(--section-height);
 
   background-color: #000;
+
   background-image:
     linear-gradient(
       rgba(0, 0, 0, 0.12),
@@ -18,15 +42,21 @@
   align-items: flex-start;
   justify-content: center;
 
-  padding: clamp(8px, 1.4vw, 22px) clamp(22px, 5vw, 72px)
+  padding:
+    clamp(8px, 1.4vw, 22px)
+    clamp(22px, 5vw, 72px)
     clamp(32px, 4vw, 56px);
 
-  scroll-snap-align: none;
+  overflow: hidden;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 .findWorkContent {
   width: 100%;
   max-width: 1100px;
+
   margin: 0 auto;
 
   display: flex;
@@ -36,22 +66,32 @@
   text-align: center;
 }
 
+
+/* =========================================================
+   ACCESSIBILITY
+   ========================================================= */
+
 .visuallyHidden {
   position: absolute;
+
   width: 1px;
   height: 1px;
+
   padding: 0;
   margin: -1px;
 
   overflow: hidden;
+
   clip-path: inset(50%);
+
   white-space: nowrap;
 
   border: 0;
 }
 
+
 /* =========================================================
-   FIND WORK IMAGE HEADING
+   SECTION 1 HEADING
    ========================================================= */
 
 .findWorkHero {
@@ -65,18 +105,20 @@
 }
 
 .findWorkHeadingImage {
+  display: block;
+
   width: clamp(520px, 45vw, 660px);
   max-width: 100%;
   height: auto;
-  display: block;
 
   filter:
     drop-shadow(0 0 24px rgba(0, 0, 0, 0.85))
     drop-shadow(0 18px 42px rgba(0, 0, 0, 0.85));
 }
 
+
 /* =========================================================
-   FORM WRAPPER
+   SECTION 1 FORM
    ========================================================= */
 
 .findWorkFormWrap {
@@ -86,34 +128,185 @@
   justify-content: center;
 }
 
-/* Removes the default top margin from the shared inline form on this page */
+/* Removes default top margin from shared inline form */
+
 .findWorkFormWrap :global([class*="inlineRegisterPanel"]) {
   margin-top: 0;
 }
 
+
 /* =========================================================
-   PROMO SECTION
-   Desktop: background image + overlay image
-   Mobile: single full-bleed mobile image
+   BANNERS
+   Shared structure for Banner 1 + Banner 2
    ========================================================= */
 
-.findWorkPromoSection {
+.findWorkBanner {
+  position: relative;
+  isolation: isolate;
+
+  width: 100%;
+
+  min-height: clamp(110px, 11vw, 180px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding:
+    clamp(12px, 1.8vw, 24px)
+    clamp(20px, 5vw, 72px);
+
+  background-color: #c6ea2f;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+
+  scroll-snap-align: none;
+}
+
+
+/* =========================================================
+   BANNER BACKGROUNDS
+   ========================================================= */
+
+.findWorkBannerOne {
+  background-image: url("/BB_FindWork_Banner1_BG.webp");
+}
+
+.findWorkBannerTwo {
+  background-image: url("/BB_FindWork_Banner2_BG.webp");
+}
+
+
+/* =========================================================
+   BANNER CONTENT
+   ========================================================= */
+
+.findWorkBannerContent {
+  position: relative;
+  z-index: 2;
+
+  width: 100%;
+  max-width: 1500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0 auto;
+}
+
+.findWorkBannerImage {
+  display: block;
+
+  width: min(90vw, 1120px);
+  max-width: 100%;
+
+  height: auto;
+  max-height: 130px;
+
+  margin: 0;
+  padding: 0;
+
+  object-fit: contain;
+  object-position: center center;
+
+  filter:
+    drop-shadow(0 8px 20px rgba(0, 0, 0, 0.18));
+}
+
+/* =========================================================
+   REGISTER MODAL REVEAL
+   ========================================================= */
+
+.formReveal {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateY(34px)
+    scale(0.97);
+
+  will-change: opacity, transform;
+}
+
+.formRevealVisible {
+  animation:
+    findWorkFormReveal
+    0.95s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.3s
+    forwards;
+}
+
+/* =========================================================
+   BANNER 1 + SECTION 2 SNAP GROUP
+
+   Desktop:
+   Banner 1 and Section 2 occupy one complete snap viewport.
+   ========================================================= */
+
+.findWorkBannerSectionGroup {
+  position: relative;
+
+  width: 100%;
+  height: var(--section-height);
+  min-height: var(--section-height);
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+}
+
+.findWorkBannerSectionGroup .findWorkBannerOne {
+  flex: 0 0 auto;
+
+  min-height: clamp(110px, 11vw, 180px);
+
+  scroll-snap-align: none;
+}
+
+/* =========================================================
+   SECTION 2
+
+   Desktop:
+   Static background + animated overlay artwork
+
+   Mobile:
+   Animated flattened mobile image
+   ========================================================= */
+
+.findWorkSectionTwo {
   position: relative;
 
   width: 100%;
   min-height: clamp(360px, 42vw, 620px);
 
+  background-color: #000;
   background-image: url("/BB_FindWork_Section1_BG.webp");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
 
   overflow: hidden;
+
   scroll-snap-align: none;
 }
 
-.findWorkPromoOverlay {
+.findWorkSectionTwoOverlay {
   position: absolute;
+
   top: 50%;
   left: 35%;
 
@@ -126,51 +319,42 @@
   transform: translate(-50%, -50%);
 }
 
-.findWorkPromoTextImage {
+.findWorkSectionTwoTextImage {
+  display: block;
+
   width: 100%;
   max-width: 700px;
   height: auto;
-  display: block;
 
-  opacity: 0;
-  transform: scale(1.08);
-  animation: promoReveal 0.8s ease-out forwards;
+  object-fit: contain;
+  object-position: center center;
 }
 
-.findWorkPromoMobileImage {
+.findWorkSectionTwoMobileImage {
   display: none;
+
   width: 100%;
   height: auto;
 }
 
-/* =========================================================
-   FULL WIDTH IMAGE SECTION
-   ========================================================= */
+.findWorkBannerSectionGroup .findWorkSectionTwo {
+  flex: 1 1 auto;
 
-.findWorkFullImageSection {
   width: 100%;
-  margin: 0;
-  padding: 0;
 
-  background: #000;
-  overflow: hidden;
+  min-height: 0;
+  height: auto;
 
   scroll-snap-align: none;
+  scroll-snap-stop: normal;
 }
 
-.findWorkFullImage {
-  width: 100%;
-  height: auto;
-  display: block;
-}
 
 /* =========================================================
-   LARGE OVERLAY SECTION
-   Desktop: background image + large overlay image
-   Mobile: single full-bleed mobile image
+   SECTION 3
    ========================================================= */
 
-.findWorkLargeOverlaySection {
+.findWorkSectionThree {
   position: relative;
 
   width: 100%;
@@ -189,10 +373,12 @@
   background-repeat: no-repeat;
 
   overflow: hidden;
-  scroll-snap-align: none;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
-.findWorkLargeOverlayWrap {
+.findWorkSectionThreeOverlay {
   width: 100%;
   height: 100%;
 
@@ -201,64 +387,226 @@
   justify-content: center;
 }
 
-.findWorkLargeOverlayImage {
+.findWorkSectionThreeImage {
+  display: block;
+
   width: min(94vw, 1320px);
+
   height: auto;
   max-height: calc(var(--section-height) - 80px);
 
-  display: block;
   object-fit: contain;
   object-position: center center;
-
-  opacity: 0;
-  transform: scale(1.08);
-  animation: largeOverlayReveal 0.85s ease-out 0.15s forwards;
 
   filter:
     drop-shadow(0 0 30px rgba(0, 0, 0, 0.85))
     drop-shadow(0 24px 64px rgba(0, 0, 0, 0.85));
 }
 
-.findWorkLargeOverlayMobileImage {
+.findWorkSectionThreeMobileImage {
   display: none;
+
   width: 100%;
   height: auto;
 }
 
+
 /* =========================================================
-   ANIMATIONS
+   REVEAL ON SCROLL SYSTEM
    ========================================================= */
 
-@keyframes promoReveal {
+
+/* ---------------------------------------------------------
+   SECTION 1 HEADING REVEAL
+   --------------------------------------------------------- */
+
+.headingReveal {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateY(24px)
+    scale(1.04);
+
+  will-change: opacity, transform;
+}
+
+.headingRevealVisible {
+  animation:
+    findWorkReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.05s
+    forwards;
+}
+
+
+/* ---------------------------------------------------------
+   DESKTOP SECTION OVERLAY REVEAL
+   Sections 2 + 3
+   --------------------------------------------------------- */
+
+.desktopReveal {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateY(24px)
+    scale(1.04);
+
+  will-change: opacity, transform;
+}
+
+.desktopRevealVisible {
+  animation:
+    findWorkReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.05s
+    forwards;
+}
+
+
+/* ---------------------------------------------------------
+   BANNER REVEAL
+   --------------------------------------------------------- */
+
+.bannerReveal {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateY(14px)
+    scale(1.035);
+
+  will-change: opacity, transform;
+}
+
+.bannerRevealVisible {
+  animation:
+    findWorkBannerReveal
+    0.8s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.05s
+    forwards;
+}
+
+
+/* ---------------------------------------------------------
+   MOBILE REVEAL
+
+   Hidden by default.
+   Enabled below 640px.
+   --------------------------------------------------------- */
+
+.mobileReveal {
+  display: none;
+}
+
+
+/* =========================================================
+   REVEAL KEYFRAMES
+   ========================================================= */
+
+@keyframes findWorkReveal {
   from {
     opacity: 0;
-    transform: scale(1.08);
+
+    transform:
+      translateY(24px)
+      scale(1.04);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
 
-@keyframes largeOverlayReveal {
+@keyframes findWorkFormReveal {
   from {
     opacity: 0;
-    transform: scale(1.08);
+
+    transform:
+      translateY(34px)
+      scale(0.97);
   }
 
   to {
     opacity: 1;
-    transform: scale(1);
+
+    transform:
+      translateY(0)
+      scale(1);
   }
 }
+
+@keyframes findWorkBannerReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(14px)
+      scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes findWorkMobileReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(28px)
+      scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
 
 /* =========================================================
    TABLET
    ========================================================= */
 
 @media (max-width: 900px) {
-  .findWorkPage {
+  /* -------------------------------------------------------
+     Section 1
+     ------------------------------------------------------- */
+
+  .findWorkSectionOne {
     padding: 24px 20px 52px;
   }
 
@@ -274,35 +622,72 @@
     margin-bottom: 18px;
   }
 
-  .findWorkPromoSection {
+
+  /* -------------------------------------------------------
+     Banners
+     ------------------------------------------------------- */
+
+  .findWorkBanner {
+    min-height: clamp(90px, 14vw, 145px);
+
+    padding: 12px 20px;
+  }
+
+  .findWorkBannerImage {
+    width: min(92vw, 900px);
+
+    max-height: 115px;
+  }
+
+
+  /* -------------------------------------------------------
+     Section 2
+     ------------------------------------------------------- */
+
+  .findWorkSectionTwo {
     min-height: 420px;
+
     background-position: left center;
   }
 
-  .findWorkPromoOverlay {
+  .findWorkSectionTwoOverlay {
     left: 36%;
+
     width: min(48vw, 460px);
   }
 
-  .findWorkLargeOverlaySection {
+
+  /* -------------------------------------------------------
+     Section 3
+     ------------------------------------------------------- */
+
+  .findWorkSectionThree {
     min-height: 620px;
+
     padding: 32px 22px;
   }
 
-  .findWorkLargeOverlayImage {
+  .findWorkSectionThreeImage {
     width: min(96vw, 900px);
+
     max-height: 560px;
   }
 }
 
+
 /* =========================================================
    MOBILE
-   Top form section
+   640px AND BELOW
    ========================================================= */
 
 @media (max-width: 640px) {
-  .findWorkPage {
+  /* -------------------------------------------------------
+     SECTION 1
+     ------------------------------------------------------- */
+
+  .findWorkSectionOne {
     padding: 22px 16px 46px;
+
     background-position: center top;
   }
 
@@ -313,14 +698,107 @@
   .findWorkHero {
     margin-bottom: 14px;
   }
+
+
+  /* -------------------------------------------------------
+     BANNERS
+     ------------------------------------------------------- */
+
+  .findWorkBanner {
+    width: 100%;
+
+    min-height: clamp(72px, 20vw, 90px);
+
+    padding: 6px 10px;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    overflow: hidden;
+  }
+
+  .findWorkBannerContent {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .findWorkBannerImage {
+    width: min(90vw, 520px);
+    max-width: 100%;
+
+    height: auto;
+    max-height: 72px;
+
+    object-fit: contain;
+    object-position: center center;
+  }
+.findWorkBannerSectionGroup {
+  width: 100%;
+
+  height: auto;
+  min-height: 0;
+
+  display: block;
+
+  overflow: visible;
+
+  scroll-snap-align: none;
+  scroll-snap-stop: normal;
 }
 
-/* =========================================================
-   MOBILE FULL-BLEED IMAGE SECTIONS
-   ========================================================= */
+.findWorkBannerSectionGroup .findWorkSectionTwo {
+  min-height: auto;
+  height: auto;
+}
 
-@media (max-width: 640px) {
-  .findWorkPromoSection {
+
+  /* -------------------------------------------------------
+     DESKTOP CONTENT
+     Hide desktop artwork on mobile.
+     ------------------------------------------------------- */
+
+  .findWorkSectionTwoOverlay,
+  .findWorkSectionThreeOverlay,
+  .desktopReveal {
+    display: none;
+  }
+
+
+  /* -------------------------------------------------------
+     MOBILE REVEAL SYSTEM
+     ------------------------------------------------------- */
+
+  .mobileReveal {
+    display: block;
+
+    width: 100%;
+
+    opacity: 0;
+
+    transform:
+      translateY(28px)
+      scale(1.025);
+
+    will-change: opacity, transform;
+  }
+
+  .mobileRevealVisible {
+    animation:
+      findWorkMobileReveal
+      0.9s
+      cubic-bezier(0.22, 1, 0.36, 1)
+      0.05s
+      forwards;
+  }
+
+
+  /* -------------------------------------------------------
+     SECTION 2
+     Full-bleed flattened mobile image
+     ------------------------------------------------------- */
+
+  .findWorkSectionTwo {
     width: 100vw;
     max-width: none;
     min-height: auto;
@@ -328,21 +806,17 @@
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
 
-    padding: 0 !important;
+    padding: 0;
 
     display: block;
 
-    background-image: none !important;
-    background-color: transparent !important;
+    background-image: none;
+    background-color: transparent;
 
     overflow: hidden;
   }
 
-  .findWorkPromoOverlay {
-    display: none !important;
-  }
-
-  .findWorkPromoMobileImage {
+  .findWorkSectionTwoMobileImage {
     display: block;
 
     width: 100vw;
@@ -356,7 +830,13 @@
     object-position: center center;
   }
 
-  .findWorkLargeOverlaySection {
+
+  /* -------------------------------------------------------
+     SECTION 3
+     Full-bleed flattened mobile image
+     ------------------------------------------------------- */
+
+  .findWorkSectionThree {
     width: 100vw;
     max-width: none;
     min-height: auto;
@@ -364,21 +844,17 @@
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
 
-    padding: 0 !important;
+    padding: 0;
 
     display: block;
 
-    background-image: none !important;
-    background-color: transparent !important;
+    background-image: none;
+    background-color: transparent;
 
     overflow: hidden;
   }
 
-  .findWorkLargeOverlayWrap {
-    display: none !important;
-  }
-
-  .findWorkLargeOverlayMobileImage {
+  .findWorkSectionThreeMobileImage {
     display: block;
 
     width: 100vw;
@@ -391,17 +867,39 @@
     object-fit: contain;
     object-position: center center;
   }
+
+
+  /* -------------------------------------------------------
+     Disable snap points on mobile
+     ------------------------------------------------------- */
+
+  .findWorkSectionOne,
+  .findWorkBanner,
+  .findWorkSectionTwo,
+  .findWorkSectionThree {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
+  }
 }
 
+
 /* =========================================================
-   REDUCED MOTION
+   REDUCED MOTION / ACCESSIBILITY
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .findWorkPromoTextImage,
-  .findWorkLargeOverlayImage {
+  .headingReveal,
+  .desktopReveal,
+  .bannerReveal,
+  .mobileReveal {
     opacity: 1;
     transform: none;
+  }
+
+  .headingRevealVisible,
+  .desktopRevealVisible,
+  .bannerRevealVisible,
+  .mobileRevealVisible {
     animation: none;
   }
 }
