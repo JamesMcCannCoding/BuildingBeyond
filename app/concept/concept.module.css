@@ -12,27 +12,28 @@
    ========================================================= */
 
 
-   /* =========================================================
+/* =========================================================
    RESPONSIVE IMAGE FOUNDATION
    ========================================================= */
 
-    .conceptSectionOneTextImage,
-    .conceptSectionOneFiveTextImage,
-    .conceptSectionTwoTextImage,
-    .conceptSectionTwoFiveTextImage,
-    .conceptSectionThreeOverlayImage,
-    .conceptSectionFourOverlayImage,
-    .conceptSectionFiveDesktopImage,
-    .conceptSectionOneMobileImage,
-    .conceptSectionOneFiveMobileImage,
-    .conceptSectionTwoMobileImage,
-    .conceptSectionTwoFiveMobileImage,
-    .conceptSectionThreeMobileImage,
-    .conceptSectionFourMobileImage,
-    .conceptSectionFiveMobileImage {
-      height: auto;
-      max-width: 100%;
-    }
+.conceptSectionOneTextImage,
+.conceptSectionOneFiveTextImage,
+.conceptSectionTwoTextImage,
+.conceptSectionTwoFiveTextImage,
+.conceptSectionThreeOverlayImage,
+.conceptSectionFourOverlayImage,
+.conceptSectionFiveDesktopImage,
+.conceptSectionOneMobileImage,
+.conceptSectionOneFiveMobileImage,
+.conceptSectionTwoMobileImage,
+.conceptSectionTwoFiveMobileImage,
+.conceptSectionThreeMobileImage,
+.conceptSectionFourMobileImage,
+.conceptSectionFiveMobileImage {
+  height: auto;
+  max-width: 100%;
+}
+
 
 /* =========================================================
    SHARED FULL-SCREEN SECTIONS
@@ -97,12 +98,18 @@
   opacity: 0;
   transform: scale(1.06);
 
-  animation: conceptReveal 0.85s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.85s
+    ease-out
+    0.15s
+    forwards;
 
   filter:
     drop-shadow(0 0 28px rgba(0, 0, 0, 0.85))
     drop-shadow(0 20px 54px rgba(0, 0, 0, 0.75));
 }
+
 
 /* =========================================================
    SECTION 1.5
@@ -119,7 +126,9 @@
   align-items: center;
   justify-content: center;
 
-  padding: clamp(18px, 2.5vw, 34px) clamp(20px, 5vw, 72px);
+  padding:
+    clamp(18px, 2.5vw, 34px)
+    clamp(20px, 5vw, 72px);
 
   background-color: #c6ea2f;
   background-image: url("/BB_Web_Contact_Banner_BG.webp");
@@ -143,6 +152,7 @@
 .conceptSectionOneFiveTextImage {
   width: min(92vw, 1180px);
   max-width: 100%;
+
   height: auto;
 
   display: block;
@@ -150,7 +160,12 @@
   opacity: 0;
   transform: scale(1.05);
 
-  animation: conceptReveal 0.75s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.75s
+    ease-out
+    0.15s
+    forwards;
 }
 
 
@@ -165,7 +180,9 @@
   align-items: center;
   justify-content: flex-start;
 
-  padding: clamp(40px, 6vw, 90px) clamp(30px, 6vw, 100px);
+  padding:
+    clamp(40px, 6vw, 90px)
+    clamp(30px, 6vw, 100px);
 
   background-image: url("/BB_Web_Concept_S2_BG.webp");
 }
@@ -184,6 +201,7 @@
 .conceptSectionTwoTextImage {
   width: min(60vw, 1200px);
   max-width: 100%;
+
   height: auto;
 
   display: block;
@@ -191,7 +209,12 @@
   opacity: 0;
   transform: scale(1.06);
 
-  animation: conceptReveal 0.85s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.85s
+    ease-out
+    0.15s
+    forwards;
 
   filter:
     drop-shadow(0 0 28px rgba(0, 0, 0, 0.8))
@@ -214,7 +237,9 @@
   align-items: center;
   justify-content: center;
 
-  padding: clamp(18px, 2.5vw, 34px) clamp(20px, 5vw, 72px);
+  padding:
+    clamp(18px, 2.5vw, 34px)
+    clamp(20px, 5vw, 72px);
 
   background-color: #c6ea2f;
   background-image: url("/BB_Web_Contact_Banner_BG.webp");
@@ -238,6 +263,7 @@
 .conceptSectionTwoFiveTextImage {
   width: min(92vw, 1180px);
   max-width: 100%;
+
   height: auto;
 
   display: block;
@@ -245,7 +271,12 @@
   opacity: 0;
   transform: scale(1.05);
 
-  animation: conceptReveal 0.75s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.75s
+    ease-out
+    0.15s
+    forwards;
 }
 
 
@@ -260,7 +291,9 @@
   align-items: center;
   justify-content: flex-start;
 
-  padding: clamp(40px, 6vw, 90px) clamp(30px, 6vw, 100px);
+  padding:
+    clamp(40px, 6vw, 90px)
+    clamp(30px, 6vw, 100px);
 
   background-image: url("/BB_Web_Concept_S3_BG.webp");
 }
@@ -279,6 +312,7 @@
 .conceptSectionThreeOverlayImage {
   width: min(48vw, 800px);
   max-width: 100%;
+
   height: auto;
 
   display: block;
@@ -286,7 +320,12 @@
   opacity: 0;
   transform: scale(1.06);
 
-  animation: conceptReveal 0.85s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.85s
+    ease-out
+    0.15s
+    forwards;
 
   filter:
     drop-shadow(0 0 28px rgba(0, 0, 0, 0.8))
@@ -333,7 +372,12 @@
   opacity: 0;
   transform: scale(1.06);
 
-  animation: conceptReveal 0.85s ease-out 0.15s forwards;
+  animation:
+    conceptReveal
+    0.85s
+    ease-out
+    0.15s
+    forwards;
 
   filter:
     drop-shadow(0 0 28px rgba(0, 0, 0, 0.8))
@@ -358,7 +402,7 @@
   justify-content: center;
 
   margin: 0;
-
+  padding: 0;
 
   background: #000;
 
@@ -367,15 +411,15 @@
 }
 
 .conceptSectionFiveDesktopImage {
-  
+  width: 100%;
   max-width: 100%;
 
   height: auto;
-  max-height: calc(var(--section-height));
+  max-height: var(--section-height);
 
   display: block;
 
-  object-fit: center;
+  object-fit: contain;
   object-position: center center;
 }
 
@@ -422,10 +466,13 @@
    ========================================================= */
 
 @media (min-width: 641px) and (max-width: 900px) {
-  /* Section 1 */
+  /* -------------------------------------------------------
+     Section 1
+     ------------------------------------------------------- */
 
   .conceptSectionOne {
     min-height: 620px;
+
     padding: 36px 24px;
   }
 
@@ -434,10 +481,13 @@
   }
 
 
-  /* Section 1.5 */
+  /* -------------------------------------------------------
+     Section 1.5
+     ------------------------------------------------------- */
 
   .conceptSectionOneFive {
     min-height: clamp(130px, 19vw, 210px);
+
     padding: 22px 20px;
   }
 
@@ -446,10 +496,13 @@
   }
 
 
-  /* Section 2 */
+  /* -------------------------------------------------------
+     Section 2
+     ------------------------------------------------------- */
 
   .conceptSectionTwo {
     min-height: 620px;
+
     padding: 36px 28px;
   }
 
@@ -462,10 +515,13 @@
   }
 
 
-  /* Section 2.5 */
+  /* -------------------------------------------------------
+     Section 2.5
+     ------------------------------------------------------- */
 
   .conceptSectionTwoFive {
     min-height: clamp(130px, 19vw, 210px);
+
     padding: 22px 20px;
   }
 
@@ -474,10 +530,13 @@
   }
 
 
-  /* Section 3 */
+  /* -------------------------------------------------------
+     Section 3
+     ------------------------------------------------------- */
 
   .conceptSectionThree {
     min-height: 620px;
+
     padding: 36px 28px;
   }
 
@@ -490,10 +549,13 @@
   }
 
 
-  /* Section 4 */
+  /* -------------------------------------------------------
+     Section 4
+     ------------------------------------------------------- */
 
   .conceptSectionFour {
     min-height: 620px;
+
     padding: 30px 22px;
   }
 
@@ -503,10 +565,13 @@
   }
 
 
-  /* Section 5 */
+  /* -------------------------------------------------------
+     Section 5
+     ------------------------------------------------------- */
 
   .conceptSectionFive {
     min-height: 620px;
+
     padding: 24px 20px;
   }
 
@@ -519,14 +584,18 @@
 
 /* =========================================================
    MOBILE
-   640px and below
+   640px AND BELOW
 
    Desktop backgrounds / overlays disappear.
    Dedicated mobile images become the full section.
+
+   Banner sections 1.5 and 2.5 keep their green background.
    ========================================================= */
 
 @media (max-width: 640px) {
-  /* Shared mobile section reset */
+  /* -------------------------------------------------------
+     Shared mobile section reset
+     ------------------------------------------------------- */
 
   .conceptSectionOne,
   .conceptSectionOneFive,
@@ -550,7 +619,28 @@
   }
 
 
-  /* Hide desktop content */
+  /* -------------------------------------------------------
+     Restore mobile banner backgrounds
+
+     The shared reset above removes all desktop backgrounds.
+     These two banner sections need their green background
+     restored on mobile.
+     ------------------------------------------------------- */
+
+  .conceptSectionOneFive,
+  .conceptSectionTwoFive {
+    background-color: #c6ea2f;
+    background-image: url("/BB_Web_Contact_Banner_BG.webp");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  }
+
+
+  /* -------------------------------------------------------
+     Hide desktop content
+     ------------------------------------------------------- */
 
   .conceptSectionOneContent,
   .conceptSectionOneFiveContent,
@@ -563,7 +653,9 @@
   }
 
 
-  /* Show mobile artwork */
+  /* -------------------------------------------------------
+     Show mobile artwork
+     ------------------------------------------------------- */
 
   .conceptSectionOneMobileImage,
   .conceptSectionOneFiveMobileImage,
@@ -580,7 +672,60 @@
 
     margin: 0;
     padding: 0;
+
+    object-fit: contain;
+    object-position: center center;
   }
+
+  /* -------------------------------------------------------
+   MOBILE BANNERS
+   Sections 1.5 + 2.5
+   Keep both exactly the same size
+   ------------------------------------------------------- */
+
+.conceptSectionOneFive,
+.conceptSectionTwoFive {
+  position: relative;
+
+  width: 100%;
+  height: clamp(72px, 20vw, 90px);
+  min-height: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 6px 10px;
+
+  background-color: #c6ea2f;
+  background-image: url("/BB_Web_Contact_Banner_BG.webp");
+
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+}
+
+/* Both mobile overlay images use identical dimensions */
+
+.conceptSectionOneFiveMobileImage,
+.conceptSectionTwoFiveMobileImage {
+  display: block;
+
+  width: 100%;
+  max-width: 520px;
+
+  height: 100%;
+  max-height: 72px;
+
+  margin: 0 auto;
+  padding: 0;
+
+  object-fit: contain;
+  object-position: center center;
+}
 }
 
 

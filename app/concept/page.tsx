@@ -63,7 +63,7 @@ export default function ConceptPage() {
         </div>
 
         <img
-          src="/BB_Mobile_Concept_S1.5.webp"
+          src="/BB_Web_Concept_S1.5_Overlay.webp"
           alt="Building Beyond 2032"
           className={styles.conceptSectionOneFiveMobileImage}
         />
