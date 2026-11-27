@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import DisableScrollSnap from "@/components/disable-scroll-snap";
 import RegisterModal from "@/components/register-modal";
 import RevealOnScroll from "@/components/reveal-on-scroll";
 import RegisterScrollButton from "@/components/register-scroll-button";
@@ -32,8 +31,6 @@ export const metadata: Metadata = {
 export default function LearnMorePage() {
   return (
     <>
-      <DisableScrollSnap />
-
       {/* =====================================================
           SECTION 1
           Desktop: background + animated text overlay
@@ -144,7 +141,13 @@ export default function LearnMorePage() {
           className={styles.registerSection}
         >
           <div className={styles.registerSectionContent}>
-            <RegisterModal variant="inline" />
+            <RevealOnScroll
+              className={styles.registerReveal}
+              visibleClassName={styles.registerRevealVisible}
+              threshold={0.18}
+            >
+              <RegisterModal variant="inline" />
+            </RevealOnScroll>
           </div>
         </section>
 
@@ -185,20 +188,27 @@ export default function LearnMorePage() {
 
       {/* =====================================================
           FINAL SOLID IMAGE SECTION
+          Responsive image + reveal animation
           ===================================================== */}
       <section className={styles.solidImageSection}>
-        <picture className={styles.solidImagePicture}>
-          <source
-            media="(max-width: 640px)"
-            srcSet="/BB_Mobile_LearnMore_S5.webp"
-          />
+        <RevealOnScroll
+          className={styles.solidImageReveal}
+          visibleClassName={styles.solidImageRevealVisible}
+          threshold={0.15}
+        >
+          <picture className={styles.solidImagePicture}>
+            <source
+              media="(max-width: 640px)"
+              srcSet="/BB_Mobile_LearnMore_S5.webp"
+            />
 
-          <img
-            src="/BB_Web_LearnMore_S2.webp"
-            alt="Construction career pathways and opportunities"
-            className={styles.solidImage}
-          />
-        </picture>
+            <img
+              src="/BB_Web_LearnMore_S2.webp"
+              alt="Construction career pathways and opportunities"
+              className={styles.solidImage}
+            />
+          </picture>
+        </RevealOnScroll>
       </section>
 
       {/* =====================================================

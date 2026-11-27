@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BackToTopButton from "./back-to-top-button";
 import styles from "./footer.module.css";
 
 const footerLinks = [
@@ -64,10 +65,14 @@ export default function Footer() {
         <div className={styles.footerCta}>
           <h3>Ready to start?</h3>
 
+        <div className={styles.footerCtaButtons}>
           <Link href="/find-work" className={styles.footerButton}>
             Find Work
           </Link>
+
+          <BackToTopButton />
         </div>
+      </div>
       </div>
 
       <div className={styles.footerBottom}>

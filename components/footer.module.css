@@ -4,8 +4,13 @@
   color: #000;
 
   padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 64px) 18px;
+
   scroll-snap-align: end;
 }
+
+/* =========================================================
+   FOOTER INNER
+   ========================================================= */
 
 .footerInner {
   width: 100%;
@@ -14,18 +19,26 @@
 
   display: grid;
   grid-template-columns: 1.4fr 1fr 1fr;
+
   gap: clamp(24px, 4vw, 56px);
+
   align-items: start;
 }
+
+/* =========================================================
+   FOOTER HEADINGS
+   ========================================================= */
 
 .footerBrand h2,
 .footerNav h3,
 .footerCta h3 {
   margin: 0 0 10px;
+
   color: #000;
 
   text-transform: uppercase;
   letter-spacing: 0.06em;
+
   font-weight: 900;
 }
 
@@ -37,6 +50,10 @@
 .footerCta h3 {
   font-size: 0.95rem;
 }
+
+/* =========================================================
+   FOOTER BRAND TEXT
+   ========================================================= */
 
 .footerBrand p {
   max-width: 390px;
@@ -57,6 +74,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+
   gap: 14px;
 
   margin-top: clamp(20px, 3vw, 32px);
@@ -64,21 +82,26 @@
 
 .footerLogoLink {
   display: inline-flex;
+
   width: fit-content;
+
   text-decoration: none;
 }
 
 .footerLogo {
+  display: block;
+
   width: clamp(150px, 15vw, 220px);
   height: auto;
-  display: block;
 }
 
 .additionalFooterLogo {
+  display: block;
+
   width: clamp(130px, 14vw, 190px);
   height: auto;
   max-height: 95px;
-  display: block;
+
   object-fit: contain;
 }
 
@@ -89,6 +112,7 @@
 .footerLinks {
   display: flex;
   flex-direction: column;
+
   gap: 8px;
 }
 
@@ -96,10 +120,12 @@
   width: fit-content;
 
   color: #000;
+
   text-decoration: none;
 
   font-size: 0.9rem;
   font-weight: 900;
+
   text-transform: uppercase;
   letter-spacing: 0.06em;
 
@@ -110,6 +136,7 @@
 
 .footerLink:hover {
   opacity: 0.65;
+
   transform: translateX(4px);
 }
 
@@ -117,37 +144,113 @@
    FOOTER CTA
    ========================================================= */
 
-.footerButton {
-  position: relative;
-  overflow: hidden;
+.footerCta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
 
+/* Button row */
+
+.footerCtaButtons {
+  display: flex;
+  align-items: stretch;
+
+  gap: 14px;
+
+  width: 100%;
+}
+
+/* Shared button sizing */
+
+.footerButton,
+.backToTopButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
 
-  min-width: 150px;
+  width: 180px;
+  min-width: 180px;
+  min-height: 54px;
+
+  margin: 0;
+
   padding: 12px 22px;
 
   border: 2px solid #000;
+
+  box-sizing: border-box;
+
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 900;
+
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* =========================================================
+   FIND WORK BUTTON
+   ========================================================= */
+
+.footerButton {
+  position: relative;
+
+  overflow: hidden;
+
   background: #000;
   color: #c6ea2f;
 
   text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  font-size: 0.9rem;
-  font-weight: 900;
-
-  transition:
-    background 0.2s ease,
-    color 0.2s ease,
-    transform 0.2s ease;
 }
 
 .footerButton:hover {
   background: transparent;
   color: #000;
+
   transform: translateY(-2px);
+}
+
+/* =========================================================
+   BACK TO TOP BUTTON
+   ========================================================= */
+
+.backToTopButton {
+  background: transparent;
+  color: #000;
+}
+
+.backToTopButton:hover {
+  background: #000;
+  color: #c6ea2f;
+
+  transform: translateY(-2px);
+}
+
+/* =========================================================
+   BUTTON ACTIVE STATES
+   ========================================================= */
+
+.footerButton:active,
+.backToTopButton:active {
+  transform: translateY(0);
+}
+
+/* =========================================================
+   BUTTON KEYBOARD FOCUS
+   ========================================================= */
+
+.footerButton:focus-visible,
+.backToTopButton:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
 }
 
 /* =========================================================
@@ -156,7 +259,9 @@
 
 .footerBottom {
   max-width: 1400px;
+
   margin: clamp(26px, 4vw, 42px) auto 0;
+
   padding-top: 16px;
 
   border-top: 2px solid rgba(0, 0, 0, 0.22);
@@ -169,22 +274,42 @@
 
   font-size: 0.76rem;
   font-weight: 800;
+
   letter-spacing: 0.04em;
 }
 
-/* Tablet */
+/* =========================================================
+   TABLET
+   900px AND BELOW
+   ========================================================= */
+
 @media (max-width: 900px) {
   .footerInner {
     grid-template-columns: 1fr 1fr;
+
     gap: 30px;
   }
 
   .footerBrand {
     grid-column: 1 / -1;
   }
+
+  .footerCtaButtons {
+    width: 100%;
+  }
+
+  .footerButton,
+  .backToTopButton {
+    width: 100%;
+    min-width: 0;
+  }
 }
 
-/* Mobile */
+/* =========================================================
+   MOBILE
+   560px AND BELOW
+   ========================================================= */
+
 @media (max-width: 560px) {
   .footer {
     padding: 32px 20px 20px;
@@ -192,8 +317,11 @@
 
   .footerInner {
     grid-template-columns: 1fr;
+
     gap: 26px;
   }
+
+  /* Brand */
 
   .footerBrand {
     text-align: center;
@@ -203,9 +331,13 @@
     margin: 0 auto;
   }
 
+  /* Logos */
+
   .footerLogoStack {
     align-items: center;
+
     gap: 12px;
+
     margin-top: 22px;
   }
 
@@ -215,23 +347,58 @@
 
   .additionalFooterLogo {
     width: min(58vw, 175px);
+
     max-height: 85px;
   }
+
+  /* Navigation */
 
   .footerLinks {
     gap: 10px;
   }
 
-  .footerButton {
+  /* CTA */
+
+  .footerCta {
     width: 100%;
   }
 
+  .footerCtaButtons {
+    flex-direction: column;
+
+    width: 100%;
+
+    gap: 12px;
+  }
+
+  .footerButton,
+  .backToTopButton {
+    width: 100%;
+    min-width: 0;
+    min-height: 54px;
+  }
+
+  /* Bottom */
+
   .footerBottom {
     margin-top: 28px;
+
     padding-top: 14px;
   }
 
   .footerBottom p {
     text-align: center;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .footerLink,
+  .footerButton,
+  .backToTopButton {
+    transition: none;
   }
 }

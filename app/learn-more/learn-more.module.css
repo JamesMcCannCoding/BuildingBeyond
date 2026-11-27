@@ -36,7 +36,9 @@
   background-repeat: no-repeat;
 
   overflow: hidden;
-  scroll-snap-align: none;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 .mobileReveal {
@@ -108,6 +110,35 @@
     forwards;
 }
 
+/* =========================================================
+   REGISTER MODAL REVEAL
+   Desktop / default
+   ========================================================= */
+
+.registerReveal {
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  opacity: 0;
+
+  transform:
+    translateY(38px)
+    scale(0.97);
+
+  will-change: opacity, transform;
+}
+
+.registerRevealVisible {
+  animation:
+    registerModalReveal
+    0.95s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.08s
+    forwards;
+}
 
 /* =========================================================
    DESKTOP OVERLAY ARTWORK
@@ -371,11 +402,10 @@
   background-repeat: no-repeat;
 
   overflow: hidden;
-  scroll-snap-align: none;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
-
-
-/* Subtle contrast behind the form */
 
 .registerSection::before {
   content: "";
@@ -392,7 +422,6 @@
 
   pointer-events: none;
 }
-
 
 /* =========================================================
    REGISTER FORM CONTENT / SCROLL TARGET
@@ -430,7 +459,9 @@
   background: #000;
 
   overflow: hidden;
-  scroll-snap-align: none;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 .solidImagePicture {
@@ -454,6 +485,31 @@
 
   object-fit: contain;
   object-position: center center;
+}
+
+/* =========================================================
+   FINAL SOLID IMAGE REVEAL
+   ========================================================= */
+
+.solidImageReveal {
+  width: 100%;
+
+  opacity: 0;
+
+  transform:
+    translateY(30px)
+    scale(1.025);
+
+  will-change: opacity, transform;
+}
+
+.solidImageRevealVisible {
+  animation:
+    solidImageReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.05s
+    forwards;
 }
 
 
@@ -504,6 +560,60 @@
 
     transform:
       translateY(28px)
+      scale(1.025);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes registerModalReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(38px)
+      scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes registerModalRevealMobile {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(24px)
+      scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes solidImageReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(30px)
       scale(1.025);
   }
 
@@ -587,6 +697,8 @@
     min-height: clamp(90px, 14vw, 145px);
 
     padding: 12px 20px;
+
+    scroll-snap-align: none;
   }
 
   .bannerOverlayImage {
@@ -690,6 +802,14 @@
 
     object-fit: contain;
     object-position: center center;
+  }
+
+  .overlaySection,
+  .registerSection,
+  .solidImageSection,
+  .bannerOverlaySection {
+    scroll-snap-align: none;
+    scroll-snap-stop: normal;
   }
 
 
@@ -814,6 +934,35 @@
   }
 
 
+  /* =========================================================
+   REGISTER MODAL REVEAL ANIMATION
+   ========================================================= */
+
+    .registerReveal {
+      width: 100%;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      opacity: 0;
+
+      transform:
+        translateY(24px)
+        scale(0.98);
+
+      will-change: opacity, transform;
+    }
+
+      .registerRevealVisible {
+        animation:
+          registerModalRevealMobile
+          0.85s
+          cubic-bezier(0.22, 1, 0.36, 1)
+          0.05s
+          forwards;
+      }
+
   /* -------------------------------------------------------
      Final solid image
      ------------------------------------------------------- */
@@ -890,14 +1039,16 @@
 @media (prefers-reduced-motion: reduce) {
   .overlayReveal,
   .bannerReveal,
-  .mobileReveal {
+  .registerReveal,
+  .solidImageReveal {
     opacity: 1;
     transform: none;
   }
 
   .overlayRevealVisible,
   .bannerRevealVisible,
-  .mobileRevealVisible {
+  .registerRevealVisible,
+  .solidImageRevealVisible {
     animation: none;
   }
 
