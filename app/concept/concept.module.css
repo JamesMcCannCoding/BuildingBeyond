@@ -320,31 +320,55 @@
   align-items: center;
   justify-content: flex-start;
 
+  width: 100%;
+
+  height: var(--section-height);
+  min-height: var(--section-height);
+
   padding:
-    clamp(40px, 6vw, 90px)
-    clamp(30px, 6vw, 100px);
+    clamp(24px, 4vw, 56px)
+    clamp(28px, 5vw, 80px);
+
+  box-sizing: border-box;
 
   background-image: url("/BB_Web_Concept_S3_BG.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+
+  overflow: hidden;
+
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
 }
 
 .conceptSectionThreeContent {
   width: 100%;
-  max-width: 1600px;
+  max-width: 1500px;
+
+  height: 100%;
 
   display: flex;
   align-items: center;
   justify-content: flex-start;
 
-  padding-left: clamp(20px, 4vw, 80px);
+  padding-left: clamp(16px, 3vw, 60px);
+
+  box-sizing: border-box;
+}
+
+.conceptSectionThreeContent .desktopReveal {
+  justify-content: flex-start;
 }
 
 .conceptSectionThreeOverlayImage {
   display: block;
 
-  width: min(48vw, 800px);
+  width: min(42vw, 680px);
   max-width: 100%;
 
   height: auto;
+  max-height: calc(var(--section-height) - 100px);
 
   object-fit: contain;
   object-position: center center;
@@ -353,7 +377,6 @@
     drop-shadow(0 0 28px rgba(0, 0, 0, 0.8))
     drop-shadow(0 20px 54px rgba(0, 0, 0, 0.7));
 }
-
 
 /* =========================================================
    SECTION 4
@@ -519,7 +542,12 @@
   }
 
   .conceptSectionThreeContent {
-    max-width: 1700px;
+    max-width: 1600px;
+  }
+
+  .conceptSectionThreeOverlayImage {
+    width: min(40vw, 720px);
+    max-height: calc(var(--section-height) - 110px);
   }
 
   .conceptSectionOneTextImage {
