@@ -626,6 +626,63 @@
   }
 }
 
+@keyframes registerButtonWaterfallReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-50%)
+      translateY(18px)
+      scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(-50%)
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+@keyframes learnMoreWaterfallReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px)
+      scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+@keyframes desktopRegisterButtonReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(18px)
+      scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
 
 /* =========================================================
    LARGE DESKTOP
@@ -967,15 +1024,56 @@
      Final solid image
      ------------------------------------------------------- */
 
-  .solidImageSection,
-  .solidImagePicture {
+      .solidImageSection,
+      .solidImagePicture {
+        width: 100%;
+
+        margin: 0;
+        padding: 0;
+      }
+
+      .solidImage {
+        display: block;
+
+        width: 100%;
+        max-width: none;
+        height: auto;
+
+        margin: 0;
+        padding: 0;
+
+        object-fit: contain;
+        object-position: center center;
+      }
+
+  /* -------------------------------------------------------
+   Mobile section reveal animation
+   ------------------------------------------------------- */
+
+  .mobileReveal {
+    display: block;
+
     width: 100%;
 
-    margin: 0;
-    padding: 0;
+    opacity: 0;
+
+    transform:
+      translateY(28px)
+      scale(1.025);
+
+    will-change: opacity, transform;
   }
 
-  .solidImage {
+  .mobileRevealVisible {
+    animation:
+      mobileSectionReveal
+      0.9s
+      cubic-bezier(0.22, 1, 0.36, 1)
+      0.06s
+      forwards;
+  }
+
+  .mobileSectionImage {
     display: block;
 
     width: 100%;
@@ -989,46 +1087,129 @@
     object-position: center center;
   }
 
-  /* -------------------------------------------------------
-   Mobile section reveal animation
+  /* =========================================================
+   MOBILE WATERFALL ANIMATION
+
+   This sequence begins automatically when the mobile page
+   loads. It does NOT wait for each individual section's
+   RevealOnScroll observer.
+
+   1. Section 1
+   2. Register Below button
+   3. Banner 1
+   4. Section 3
+
+   Each stage lasts 0.9 seconds.
+   ========================================================= */
+
+
+/* -------------------------------------------------------
+   STAGE 1
+   SECTION 1
+   Starts: 0.05s
+   Ends:   0.95s
    ------------------------------------------------------- */
 
-.mobileReveal {
-  display: block;
-
-  width: 100%;
-
-  opacity: 0;
-
-  transform:
-    translateY(28px)
-    scale(1.025);
-
-  will-change: opacity, transform;
-}
-
-.mobileRevealVisible {
+.sectionOneMobileReveal {
   animation:
     mobileSectionReveal
     0.9s
     cubic-bezier(0.22, 1, 0.36, 1)
-    0.06s
+    0.05s
     forwards;
 }
 
-.mobileSectionImage {
-  display: block;
 
-  width: 100%;
-  max-width: none;
-  height: auto;
+/* -------------------------------------------------------
+   STAGE 2
+   REGISTER BELOW BUTTON
+   Starts: 0.95s
+   Ends:   1.85s
+   ------------------------------------------------------- */
 
-  margin: 0;
-  padding: 0;
+.registerButtonReveal {
+  position: absolute;
 
-  object-fit: contain;
-  object-position: center center;
+  inset: 0;
+
+  z-index: 5;
+
+  pointer-events: none;
 }
+
+.registerButtonReveal .registerScrollButton {
+  opacity: 0;
+
+  pointer-events: auto;
+
+  transform:
+    translateX(-50%)
+    translateY(18px)
+    scale(0.94);
+
+  animation:
+    registerButtonWaterfallReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    0.5s
+    forwards;
+}
+
+
+/* -------------------------------------------------------
+   STAGE 3
+   BANNER 1
+   Starts: 1.85s
+   Ends:   2.75s
+   ------------------------------------------------------- */
+
+.bannerOneReveal {
+  animation:
+    learnMoreWaterfallReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    1.1s
+    forwards;
+}
+
+
+/* -------------------------------------------------------
+   STAGE 4
+   SECTION 3
+
+   ------------------------------------------------------- */
+
+.sectionThreeMobileReveal {
+  animation:
+    mobileSectionReveal
+    0.9s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    1.8s
+    forwards;
+}
+}
+
+/* =========================================================
+   DESKTOP REGISTER TODAY BUTTON REVEAL
+   ========================================================= */
+
+@media (min-width: 641px) {
+  .registerScrollButtonImage {
+    opacity: 0;
+
+    transform:
+      translateY(18px)
+      scale(0.94);
+
+    animation:
+      desktopRegisterButtonReveal
+      0.85s
+      cubic-bezier(0.22, 1, 0.36, 1)
+      0.95s
+      forwards;
+
+    will-change: opacity, transform;
+  }
 }
 
 

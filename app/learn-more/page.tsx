@@ -33,12 +33,13 @@ export default function LearnMorePage() {
     <>
       {/* =====================================================
           SECTION 1
-          Desktop: background + animated text overlay
-          Mobile: dedicated mobile image
+
+          Mobile waterfall stage 1
           ===================================================== */}
       <section
         className={`${styles.overlaySection} ${styles.learnMoreSectionOne}`}
       >
+        {/* Desktop overlay */}
         <div className={styles.overlayContent}>
           <RevealOnScroll
             className={styles.overlayReveal}
@@ -53,10 +54,18 @@ export default function LearnMorePage() {
           </RevealOnScroll>
         </div>
 
-        <RegisterScrollButton />
-
+        {/* Mobile Register Below button - waterfall stage 2 */}
         <RevealOnScroll
-          className={styles.mobileReveal}
+          className={styles.registerButtonReveal}
+          visibleClassName={styles.registerButtonRevealVisible}
+          threshold={0.05}
+        >
+          <RegisterScrollButton />
+        </RevealOnScroll>
+
+        {/* Mobile artwork - waterfall stage 1 */}
+        <RevealOnScroll
+          className={`${styles.mobileReveal} ${styles.sectionOneMobileReveal}`}
           visibleClassName={styles.mobileRevealVisible}
           threshold={0.12}
         >
@@ -69,38 +78,39 @@ export default function LearnMorePage() {
       </section>
 
       {/* =====================================================
-        BANNER 1
-        Background + animated text overlay
-        ===================================================== */}
-          <section
-            className={`${styles.bannerOverlaySection} ${styles.bannerOne}`}
-          >
-            <div className={styles.bannerOverlayContent}>
-              <RevealOnScroll
-                className={styles.bannerReveal}
-                visibleClassName={styles.bannerRevealVisible}
-                threshold={0.2}
-              >
-                <picture>
-                  <source
-                    media="(max-width: 640px)"
-                    srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
-                  />
+          BANNER 1
 
-                  <img
-                    src="/BB_Web_Concept_S1.5_Overlay.webp"
-                    alt="Building Beyond 2032"
-                    className={styles.bannerOverlayImage}
-                  />
-                </picture>
-              </RevealOnScroll>
-            </div>
-          </section>
+          Mobile waterfall stage 3
+          ===================================================== */}
+      <section
+        className={`${styles.bannerOverlaySection} ${styles.bannerOne}`}
+      >
+        <div className={styles.bannerOverlayContent}>
+          <RevealOnScroll
+            className={`${styles.bannerReveal} ${styles.bannerOneReveal}`}
+            visibleClassName={styles.bannerRevealVisible}
+            threshold={0.12}
+          >
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
+              />
+
+              <img
+                src="/BB_Web_Concept_S1.5_Overlay.webp"
+                alt="Building Beyond 2032"
+                className={styles.bannerOverlayImage}
+              />
+            </picture>
+          </RevealOnScroll>
+        </div>
+      </section>
 
       {/* =====================================================
           SECTION 3
-          Desktop: background + animated text overlay
-          Mobile: dedicated mobile image
+
+          Mobile waterfall stage 4
           ===================================================== */}
       <section
         className={`${styles.overlaySection} ${styles.learnMoreSectionThree}`}
@@ -120,7 +130,7 @@ export default function LearnMorePage() {
         </div>
 
         <RevealOnScroll
-          className={styles.mobileReveal}
+          className={`${styles.mobileReveal} ${styles.sectionThreeMobileReveal}`}
           visibleClassName={styles.mobileRevealVisible}
           threshold={0.12}
         >
@@ -133,28 +143,26 @@ export default function LearnMorePage() {
       </section>
 
       {/* =====================================================
-          SECTION 1.5
-          Background + Register Modal
+          REGISTER SECTION
           ===================================================== */}
-        <section
-          id="register-form"
-          className={styles.registerSection}
-        >
-          <div className={styles.registerSectionContent}>
-            <RevealOnScroll
-              className={styles.registerReveal}
-              visibleClassName={styles.registerRevealVisible}
-              threshold={0.18}
-            >
-              <RegisterModal variant="inline" />
-            </RevealOnScroll>
-          </div>
-        </section>
+      <section
+        id="register-form"
+        className={styles.registerSection}
+      >
+        <div className={styles.registerSectionContent}>
+          <RevealOnScroll
+            className={styles.registerReveal}
+            visibleClassName={styles.registerRevealVisible}
+            threshold={0.18}
+          >
+            <RegisterModal variant="inline" />
+          </RevealOnScroll>
+        </div>
+      </section>
 
       {/* =====================================================
           SECTION 4
-          Desktop: background + animated text overlay
-          Mobile: dedicated mobile image
+          Normal reveal timing
           ===================================================== */}
       <section
         className={`${styles.overlaySection} ${styles.learnMoreSectionFour}`}
@@ -187,8 +195,7 @@ export default function LearnMorePage() {
       </section>
 
       {/* =====================================================
-          FINAL SOLID IMAGE SECTION
-          Responsive image + reveal animation
+          FINAL SOLID IMAGE
           ===================================================== */}
       <section className={styles.solidImageSection}>
         <RevealOnScroll
@@ -213,33 +220,32 @@ export default function LearnMorePage() {
 
       {/* =====================================================
           BANNER 2
-          Background + animated text overlay
-          Directly above footer
+          Normal reveal timing
           ===================================================== */}
-          <section
-            className={`${styles.bannerOverlaySection} ${styles.bannerTwo}`}
+      <section
+        className={`${styles.bannerOverlaySection} ${styles.bannerTwo}`}
+      >
+        <div className={styles.bannerOverlayContent}>
+          <RevealOnScroll
+            className={styles.bannerReveal}
+            visibleClassName={styles.bannerRevealVisible}
+            threshold={0.2}
           >
-            <div className={styles.bannerOverlayContent}>
-              <RevealOnScroll
-                className={styles.bannerReveal}
-                visibleClassName={styles.bannerRevealVisible}
-                threshold={0.2}
-              >
-                <picture>
-                  <source
-                    media="(max-width: 640px)"
-                    srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
-                  />
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
+              />
 
-                  <img
-                    src="/BB_Web_Concept_S1.5_Overlay.webp"
-                    alt="Building Beyond 2032"
-                    className={styles.bannerOverlayImage}
-                  />
-                </picture>
-              </RevealOnScroll>
-            </div>
-          </section>
-          </>
+              <img
+                src="/BB_Web_Concept_S1.5_Overlay.webp"
+                alt="Building Beyond 2032"
+                className={styles.bannerOverlayImage}
+              />
+            </picture>
+          </RevealOnScroll>
+        </div>
+      </section>
+    </>
   );
 }

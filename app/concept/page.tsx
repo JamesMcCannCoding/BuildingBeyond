@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import DisableScrollSnap from "@/components/disable-scroll-snap";
+import RevealOnScroll from "@/components/reveal-on-scroll";
 import styles from "./concept.module.css";
 
 export const metadata: Metadata = {
@@ -29,127 +29,230 @@ export const metadata: Metadata = {
 export default function ConceptPage() {
   return (
     <>
-      <DisableScrollSnap />
-
       {/* =====================================================
           SECTION 1
-          Desktop: background + overlay
-          Mobile: single full-width mobile image
+          Desktop: static background + animated overlay
+          Mobile: animated flattened mobile image
           ===================================================== */}
       <section className={styles.conceptSectionOne}>
         <div className={styles.conceptSectionOneContent}>
-          <img
-            src="/BB_Web_Concept_S1_Overlay.webp"
-            alt="Building Beyond 2032 concept"
-            className={styles.conceptSectionOneTextImage}
-          />
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Concept_S1_Overlay.webp"
+              alt="Building Beyond 2032 concept"
+              className={styles.conceptSectionOneTextImage}
+            />
+          </RevealOnScroll>
         </div>
 
-        <img
-          src="/BB_Mobile_Concept_S1.webp"
-          alt="Building Beyond 2032 concept"
-          className={styles.conceptSectionOneMobileImage}
-        />
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_Concept_S1.webp"
+            alt="Building Beyond 2032 concept"
+            className={styles.conceptSectionOneMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 1.5 */}
+      {/* =====================================================
+          SECTION 1.5
+          Static green background + animated overlay
+          ===================================================== */}
       <section className={styles.conceptSectionOneFive}>
         <div className={styles.conceptSectionOneFiveContent}>
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Concept_S1.5_Overlay.webp"
+              alt="Building Beyond 2032"
+              className={styles.conceptSectionOneFiveTextImage}
+            />
+          </RevealOnScroll>
+        </div>
+
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
           <img
             src="/BB_Web_Concept_S1.5_Overlay.webp"
             alt="Building Beyond 2032"
-            className={styles.conceptSectionOneFiveTextImage}
+            className={styles.conceptSectionOneFiveMobileImage}
           />
-        </div>
-
-        <img
-          src="/BB_Web_Concept_S1.5_Overlay.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionOneFiveMobileImage}
-        />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 2 */}
+      {/* =====================================================
+          SECTION 2
+          Desktop: static background + animated overlay
+          Mobile: animated flattened mobile image
+          ===================================================== */}
       <section className={styles.conceptSectionTwo}>
         <div className={styles.conceptSectionTwoContent}>
-          <img
-            src="/BB_Web_Concept_S2_Overlay.webp"
-            alt="Building Beyond 2032"
-            className={styles.conceptSectionTwoTextImage}
-          />
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Concept_S2_Overlay.webp"
+              alt="Building Beyond 2032"
+              className={styles.conceptSectionTwoTextImage}
+            />
+          </RevealOnScroll>
         </div>
 
-        <img
-          src="/BB_Mobile_Concept_S2.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionTwoMobileImage}
-        />
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_Concept_S2.webp"
+            alt="Building Beyond 2032"
+            className={styles.conceptSectionTwoMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 2.5 */}
+      {/* =====================================================
+          SECTION 2.5
+          Static green background + animated overlay
+          ===================================================== */}
       <section className={styles.conceptSectionTwoFive}>
         <div className={styles.conceptSectionTwoFiveContent}>
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Contact_Banner_Overlay.webp"
+              alt="Building Beyond 2032"
+              className={styles.conceptSectionTwoFiveTextImage}
+            />
+          </RevealOnScroll>
+        </div>
+
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
           <img
             src="/BB_Web_Contact_Banner_Overlay.webp"
             alt="Building Beyond 2032"
-            className={styles.conceptSectionTwoFiveTextImage}
+            className={styles.conceptSectionTwoFiveMobileImage}
           />
-        </div>
-
-        <img
-          src="/BB_Web_Contact_Banner_Overlay.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionTwoFiveMobileImage}
-        />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 3 */}
+      {/* =====================================================
+          SECTION 3
+          Desktop: static background + animated overlay
+          Mobile: animated flattened mobile image
+          ===================================================== */}
       <section className={styles.conceptSectionThree}>
         <div className={styles.conceptSectionThreeContent}>
-          <img
-            src="/BB_Web_Concept_S3_Overlay.webp"
-            alt="Building Beyond 2032"
-            className={styles.conceptSectionThreeOverlayImage}
-          />
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Concept_S3_Overlay.webp"
+              alt="Building Beyond 2032"
+              className={styles.conceptSectionThreeOverlayImage}
+            />
+          </RevealOnScroll>
         </div>
 
-        <img
-          src="/BB_Mobile_Concept_S3.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionThreeMobileImage}
-        />
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_Concept_S3.webp"
+            alt="Building Beyond 2032"
+            className={styles.conceptSectionThreeMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 4 */}
+      {/* =====================================================
+          SECTION 4
+          Desktop: static background + animated overlay
+          Mobile: animated flattened mobile image
+          ===================================================== */}
       <section className={styles.conceptSectionFour}>
         <div className={styles.conceptSectionFourContent}>
-          <img
-            src="/BB_Web_Concept_S4_Overlay.webp"
-            alt="Building Beyond 2032 circular flow chart"
-            className={styles.conceptSectionFourOverlayImage}
-          />
+          <RevealOnScroll
+            className={styles.desktopReveal}
+            visibleClassName={styles.desktopRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Concept_S4_Overlay.webp"
+              alt="Building Beyond 2032 circular flow chart"
+              className={styles.conceptSectionFourOverlayImage}
+            />
+          </RevealOnScroll>
         </div>
 
-        <img
-          src="/BB_Mobile_Concept_S4.webp"
-          alt="Building Beyond 2032 circular flow chart"
-          className={styles.conceptSectionFourMobileImage}
-        />
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_Concept_S4.webp"
+            alt="Building Beyond 2032 circular flow chart"
+            className={styles.conceptSectionFourMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
-      {/* SECTION 5 */}
+      {/* =====================================================
+          SECTION 5
+          Desktop + mobile images both animate
+          ===================================================== */}
       <section className={styles.conceptSectionFive}>
-        <img
-          src="/BB_Web_Concept_S5_Overlay.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionFiveDesktopImage}
-        />
+        <RevealOnScroll
+          className={`${styles.desktopReveal} ${styles.sectionFiveDesktopReveal}`}
+          visibleClassName={styles.desktopRevealVisible}
+          threshold={0.15}
+        >
+          <img
+            src="/BB_Web_Concept_S5_Overlay.webp"
+            alt="Building Beyond 2032"
+            className={styles.conceptSectionFiveDesktopImage}
+          />
+        </RevealOnScroll>
 
-        <img
-          src="/BB_Mobile_Concept_S5.webp"
-          alt="Building Beyond 2032"
-          className={styles.conceptSectionFiveMobileImage}
-        />
+        <RevealOnScroll
+          className={`${styles.mobileReveal} ${styles.sectionFiveMobileReveal}`}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_Concept_S5.webp"
+            alt="Building Beyond 2032"
+            className={styles.conceptSectionFiveMobileImage}
+          />
+        </RevealOnScroll>
       </section>
     </>
   );
