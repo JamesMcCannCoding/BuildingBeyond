@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import DisableScrollSnap from "@/components/disable-scroll-snap";
 import RegisterModal from "@/components/register-modal";
+import RevealOnScroll from "@/components/reveal-on-scroll";
+import RegisterScrollButton from "@/components/register-scroll-button";
 import styles from "./learn-more.module.css";
 
 export const metadata: Metadata = {
@@ -32,38 +34,202 @@ export default function LearnMorePage() {
     <>
       <DisableScrollSnap />
 
-      <section className={styles.learnMorePage}>
-        <div className={styles.learnMoreContent}>
-          <h1 className={styles.learnMoreTitle}>Learn More</h1>
-
-          <div className={styles.learnMoreText}>
-            <p>
-              Learn more about pathways into the construction industry through
-              Building Beyond 2032.
-            </p>
-
-            <p>
-              Whether you are finishing school, considering an apprenticeship,
-              changing careers, or exploring future opportunities, construction
-              offers real pathways into secure and meaningful work.
-            </p>
-
-            <p>
-              Queensland will need thousands of skilled workers to deliver the
-              2032 Games and the major pipeline of infrastructure work that
-              follows.
-            </p>
-
-            <p>
-              Building Beyond 2032 is here to help connect future workers with
-              information, training pathways, apprenticeships, and opportunities
-              to begin a long-term career in construction.
-            </p>
-          </div>
-
-          <RegisterModal variant="inline" />
+      {/* =====================================================
+          SECTION 1
+          Desktop: background + animated text overlay
+          Mobile: dedicated mobile image
+          ===================================================== */}
+      <section
+        className={`${styles.overlaySection} ${styles.learnMoreSectionOne}`}
+      >
+        <div className={styles.overlayContent}>
+          <RevealOnScroll
+            className={styles.overlayReveal}
+            visibleClassName={styles.overlayRevealVisible}
+            threshold={0.2}
+          >
+            <img
+              src="/BB_Web_LearnMore_S1_Overlay.webp"
+              alt="Learn more about Building Beyond 2032"
+              className={styles.overlayImage}
+            />
+          </RevealOnScroll>
         </div>
+
+        <RegisterScrollButton />
+
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_LearnMore_S1.webp"
+            alt="Learn more about Building Beyond 2032"
+            className={styles.mobileSectionImage}
+          />
+        </RevealOnScroll>
       </section>
-    </>
+
+      {/* =====================================================
+        BANNER 1
+        Background + animated text overlay
+        ===================================================== */}
+          <section
+            className={`${styles.bannerOverlaySection} ${styles.bannerOne}`}
+          >
+            <div className={styles.bannerOverlayContent}>
+              <RevealOnScroll
+                className={styles.bannerReveal}
+                visibleClassName={styles.bannerRevealVisible}
+                threshold={0.2}
+              >
+                <picture>
+                  <source
+                    media="(max-width: 640px)"
+                    srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
+                  />
+
+                  <img
+                    src="/BB_Web_Concept_S1.5_Overlay.webp"
+                    alt="Building Beyond 2032"
+                    className={styles.bannerOverlayImage}
+                  />
+                </picture>
+              </RevealOnScroll>
+            </div>
+          </section>
+
+      {/* =====================================================
+          SECTION 3
+          Desktop: background + animated text overlay
+          Mobile: dedicated mobile image
+          ===================================================== */}
+      <section
+        className={`${styles.overlaySection} ${styles.learnMoreSectionThree}`}
+      >
+        <div className={styles.overlayContent}>
+          <RevealOnScroll
+            className={styles.overlayReveal}
+            visibleClassName={styles.overlayRevealVisible}
+            threshold={0.2}
+          >
+            <img
+              src="/BB_Web_LearnMore_S3_Overlay.webp"
+              alt="Construction apprenticeships and training opportunities"
+              className={styles.overlayImage}
+            />
+          </RevealOnScroll>
+        </div>
+
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_LearnMore_S2.webp"
+            alt="Construction apprenticeships and training opportunities"
+            className={styles.mobileSectionImage}
+          />
+        </RevealOnScroll>
+      </section>
+
+      {/* =====================================================
+          SECTION 1.5
+          Background + Register Modal
+          ===================================================== */}
+        <section
+          id="register-form"
+          className={styles.registerSection}
+        >
+          <div className={styles.registerSectionContent}>
+            <RegisterModal variant="inline" />
+          </div>
+        </section>
+
+      {/* =====================================================
+          SECTION 4
+          Desktop: background + animated text overlay
+          Mobile: dedicated mobile image
+          ===================================================== */}
+      <section
+        className={`${styles.overlaySection} ${styles.learnMoreSectionFour}`}
+      >
+        <div className={styles.overlayContent}>
+          <RevealOnScroll
+            className={styles.overlayReveal}
+            visibleClassName={styles.overlayRevealVisible}
+            threshold={0.2}
+          >
+            <img
+              src="/BB_Web_LearnMore_S4_Overlay.webp"
+              alt="Building your future in Queensland construction"
+              className={styles.overlayImage}
+            />
+          </RevealOnScroll>
+        </div>
+
+        <RevealOnScroll
+          className={styles.mobileReveal}
+          visibleClassName={styles.mobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_LearnMore_S4.webp"
+            alt="Building your future in Queensland construction"
+            className={styles.mobileSectionImage}
+          />
+        </RevealOnScroll>
+      </section>
+
+      {/* =====================================================
+          FINAL SOLID IMAGE SECTION
+          ===================================================== */}
+      <section className={styles.solidImageSection}>
+        <picture className={styles.solidImagePicture}>
+          <source
+            media="(max-width: 640px)"
+            srcSet="/BB_Mobile_LearnMore_S5.webp"
+          />
+
+          <img
+            src="/BB_Web_LearnMore_S2.webp"
+            alt="Construction career pathways and opportunities"
+            className={styles.solidImage}
+          />
+        </picture>
+      </section>
+
+      {/* =====================================================
+          BANNER 2
+          Background + animated text overlay
+          Directly above footer
+          ===================================================== */}
+          <section
+            className={`${styles.bannerOverlaySection} ${styles.bannerTwo}`}
+          >
+            <div className={styles.bannerOverlayContent}>
+              <RevealOnScroll
+                className={styles.bannerReveal}
+                visibleClassName={styles.bannerRevealVisible}
+                threshold={0.2}
+              >
+                <picture>
+                  <source
+                    media="(max-width: 640px)"
+                    srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
+                  />
+
+                  <img
+                    src="/BB_Web_Concept_S1.5_Overlay.webp"
+                    alt="Building Beyond 2032"
+                    className={styles.bannerOverlayImage}
+                  />
+                </picture>
+              </RevealOnScroll>
+            </div>
+          </section>
+          </>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import DisableScrollSnap from "@/components/disable-scroll-snap";
+import RevealOnScroll from "@/components/reveal-on-scroll";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -37,15 +38,29 @@ export default function ContactPage() {
     <>
       <DisableScrollSnap />
 
+      {/* =====================================================
+          HERO
+          Background remains static.
+          Heading overlay animates into view.
+          Email button remains interactive.
+          ===================================================== */}
       <section className={styles.contactHeroSection}>
         <div className={styles.contactHeroContent}>
-          <h1 className={styles.visuallyHidden}>Contact Building Beyond 2032</h1>
+          <h1 className={styles.visuallyHidden}>
+            Contact Building Beyond 2032
+          </h1>
 
-          <img
-            src="/BB_Web_Contact_Heading_Overlay.webp"
-            alt="Contact Us Now"
-            className={styles.contactHeadingImage}
-          />
+          <RevealOnScroll
+            className={styles.contactReveal}
+            visibleClassName={styles.contactRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Contact_Heading_Overlay.webp"
+              alt="Contact Us Now"
+              className={styles.contactHeadingImage}
+            />
+          </RevealOnScroll>
 
           <a
             href={emailHref}
@@ -61,23 +76,48 @@ export default function ContactPage() {
         </div>
       </section>
 
+      {/* =====================================================
+          SECTION 1
+          Background remains static.
+          Banner text overlay animates.
+          ===================================================== */}
       <section className={styles.contactSectionOne}>
         <div className={styles.contactSectionOneContent}>
-          <img
-            src="/BB_Web_Contact_Banner_Overlay.webp"
-            alt="Building Beyond 2032 contact information"
-            className={styles.contactSectionOneTextImage}
-          />
+          <RevealOnScroll
+            className={styles.contactReveal}
+            visibleClassName={styles.contactRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Contact_Banner_Overlay.webp"
+              alt="Building Beyond 2032 contact information"
+              className={styles.contactSectionOneTextImage}
+            />
+          </RevealOnScroll>
         </div>
       </section>
 
+      {/* =====================================================
+          SECTION 2
+          Desktop:
+          Static CSS background + animated overlay.
+
+          Mobile:
+          Single flattened mobile image remains static.
+          ===================================================== */}
       <section className={styles.contactSectionTwo}>
         <div className={styles.contactSectionTwoContent}>
-          <img
-            src="/BB_Web_Contact_S2_Overlay.webp"
-            alt="Building Beyond 2032 contact information"
-            className={styles.contactSectionTwoTextImage}
-          />
+          <RevealOnScroll
+            className={styles.contactReveal}
+            visibleClassName={styles.contactRevealVisible}
+            threshold={0.15}
+          >
+            <img
+              src="/BB_Web_Contact_S2_Overlay.webp"
+              alt="Building Beyond 2032 contact information"
+              className={styles.contactSectionTwoTextImage}
+            />
+          </RevealOnScroll>
         </div>
 
         <img
