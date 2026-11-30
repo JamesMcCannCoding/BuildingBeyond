@@ -1,15 +1,14 @@
 /* =========================================================
    ABOUT US PAGE
 
-   PAGE ORDER:
-   1. Section 1
-   2. Section 2
-   3. Banner
-   4. Section 3
+   DESKTOP:
+   - Static CSS background
+   - Separate animated overlay image
 
-   Desktop + mobile use different artwork.
-   Backgrounds remain static.
-   Overlay artwork reveals on scroll.
+   MOBILE:
+   - One flattened full-width image per section
+   - No CSS section background
+   - Entire image reveals on scroll
    ========================================================= */
 
 
@@ -37,7 +36,7 @@
 
 
 /* =========================================================
-   SHARED SECTIONS
+   SHARED DESKTOP SECTIONS
    ========================================================= */
 
 .aboutSection {
@@ -86,7 +85,7 @@
 
 
 /* =========================================================
-   OVERLAY CONTENT
+   DESKTOP OVERLAY CONTENT
    ========================================================= */
 
 .aboutOverlayContent {
@@ -103,15 +102,6 @@
   margin: 0 auto;
 }
 
-.aboutPicture {
-  display: block;
-
-  width: 100%;
-
-  margin: 0;
-  padding: 0;
-}
-
 .aboutOverlayImage {
   display: block;
 
@@ -126,13 +116,11 @@
 
   object-fit: contain;
   object-position: center center;
-
- 
 }
 
 
 /* =========================================================
-   SECTION REVEAL
+   DESKTOP REVEAL
    ========================================================= */
 
 .aboutReveal {
@@ -162,6 +150,23 @@
 
 
 /* =========================================================
+   MOBILE ARTWORK
+   Hidden on desktop/tablet
+   ========================================================= */
+
+.aboutMobileReveal {
+  display: none;
+}
+
+.aboutMobileImage {
+  display: none;
+
+  width: 100%;
+  height: auto;
+}
+
+
+/* =========================================================
    BANNER
    ========================================================= */
 
@@ -182,7 +187,6 @@
     clamp(20px, 5vw, 72px);
 
   background-color: #c6ea2f;
-
   background-image: url("/BB_Web_Contact_Banner_BG.webp");
 
   background-size: cover;
@@ -264,7 +268,7 @@
 
 
 /* =========================================================
-   ANIMATIONS
+   DESKTOP ANIMATIONS
    ========================================================= */
 
 @keyframes aboutOverlayReveal {
@@ -293,6 +297,29 @@
     transform:
       translateY(14px)
       scale(1.035);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1);
+  }
+}
+
+
+/* =========================================================
+   MOBILE ANIMATION
+   ========================================================= */
+
+@keyframes aboutMobileReveal {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(24px)
+      scale(1.025);
   }
 
   to {
@@ -360,25 +387,37 @@
 /* =========================================================
    MOBILE
    640px AND BELOW
+
+   IMPORTANT:
+   Mobile sections are ONE flattened image.
+   There is no separate background + overlay.
    ========================================================= */
 
 @media (max-width: 640px) {
+
   /* -------------------------------------------------------
-     MOBILE SECTION LAYOUT
+     MOBILE SECTION RESET
+
+     Remove all desktop height, padding and backgrounds.
+     The image itself determines the section height.
      ------------------------------------------------------- */
 
   .aboutSection {
+    position: relative;
+
     width: 100%;
+    height: auto;
+    min-height: 0;
 
-    min-height: clamp(520px, 150vw, 760px);
+    margin: 0;
+    padding: 0;
 
-    padding:
-      clamp(24px, 8vw, 42px)
-      clamp(14px, 4vw, 22px);
+    display: block;
 
-    background-size: cover;
-    background-position: center center;
-    background-repeat: no-repeat;
+    background-image: none;
+    background-color: transparent;
+
+    overflow: hidden;
 
     scroll-snap-align: none;
     scroll-snap-stop: normal;
@@ -386,70 +425,58 @@
 
 
   /* -------------------------------------------------------
-     MOBILE BACKGROUND ASSETS
+     HIDE DESKTOP OVERLAYS
      ------------------------------------------------------- */
 
-  .aboutSectionOne {
-    background-image: url("/BB_Mobile_About_S1_BG.webp");
-  }
-
-  .aboutSectionTwo {
-    background-image: url("/BB_Mobile_About_S2_BG.webp");
-  }
-
-  .aboutSectionThree {
-    background-image: url("/BB_Mobile_About_S3_BG.webp");
-  }
-
-
-  /* -------------------------------------------------------
-     MOBILE OVERLAYS
-     ------------------------------------------------------- */
-
-  .aboutOverlayContent {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .aboutPicture {
-    width: 100%;
-  }
-
-  .aboutOverlayImage {
-    width: 100%;
-    max-width: 560px;
-
-    height: auto;
-    max-height: none;
-
-    margin: 0 auto;
-
-    object-fit: contain;
-    object-position: center center;
-
-    filter:
-      drop-shadow(0 0 20px rgba(0, 0, 0, 0.65))
-      drop-shadow(0 14px 32px rgba(0, 0, 0, 0.5));
-  }
-
-
-  /* -------------------------------------------------------
-     MOBILE REVEAL
-     ------------------------------------------------------- */
-
+  .aboutOverlayContent,
   .aboutReveal {
+    display: none;
+  }
+
+
+  /* -------------------------------------------------------
+     SHOW MOBILE FLATTENED IMAGE
+     ------------------------------------------------------- */
+
+  .aboutMobileReveal {
+    display: block;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    opacity: 0;
+
     transform:
       translateY(24px)
       scale(1.025);
+
+    will-change: opacity, transform;
   }
 
-  .aboutRevealVisible {
+  .aboutMobileRevealVisible {
     animation:
-      aboutOverlayRevealMobile
+      aboutMobileReveal
       0.9s
       cubic-bezier(0.22, 1, 0.36, 1)
       0.05s
       forwards;
+  }
+
+  .aboutMobileImage {
+    display: block;
+
+    width: 100%;
+    max-width: none;
+
+    height: auto;
+
+    margin: 0;
+    padding: 0;
+
+    object-fit: contain;
+    object-position: center center;
   }
 
 
@@ -462,6 +489,7 @@
 
     min-height: clamp(72px, 20vw, 90px);
 
+    margin: 0;
     padding: 6px 10px;
 
     background-size: cover;
@@ -474,49 +502,26 @@
     scroll-snap-stop: normal;
   }
 
-  .aboutBannerContent {
+  .aboutBannerContent,
+  .aboutBannerPicture {
     width: 100%;
     max-width: 100%;
   }
 
-  .aboutBannerPicture {
-    width: 100%;
-  }
-
   .aboutBannerImage {
-    width: min(90vw, 520px);
+    display: block;
+
+    width: min(92vw, 520px);
     max-width: 100%;
 
     height: auto;
     max-height: 72px;
 
     margin: 0 auto;
+    padding: 0;
 
     object-fit: contain;
     object-position: center center;
-  }
-}
-
-
-/* =========================================================
-   MOBILE KEYFRAMES
-   ========================================================= */
-
-@keyframes aboutOverlayRevealMobile {
-  from {
-    opacity: 0;
-
-    transform:
-      translateY(24px)
-      scale(1.025);
-  }
-
-  to {
-    opacity: 1;
-
-    transform:
-      translateY(0)
-      scale(1);
   }
 }
 
@@ -527,14 +532,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   .aboutReveal,
-  .aboutBannerReveal {
+  .aboutBannerReveal,
+  .aboutMobileReveal {
     opacity: 1;
 
     transform: none;
   }
 
   .aboutRevealVisible,
-  .aboutBannerRevealVisible {
+  .aboutBannerRevealVisible,
+  .aboutMobileRevealVisible {
     animation: none;
   }
 }

@@ -29,67 +29,90 @@ export const metadata: Metadata = {
 export default function AboutUsPage() {
   return (
     <>
-
       <h1 className={styles.visuallyHidden}>
         About Building Beyond 2032
       </h1>
 
       {/* =====================================================
           SECTION 1
-          Desktop + mobile background swap
-          Desktop + mobile overlay swap
+
+          Desktop:
+          Static CSS background + animated overlay
+
+          Mobile:
+          Single flattened mobile image
           ===================================================== */}
       <section
         className={`${styles.aboutSection} ${styles.aboutSectionOne}`}
       >
+        {/* Desktop overlay */}
         <div className={styles.aboutOverlayContent}>
           <RevealOnScroll
             className={styles.aboutReveal}
             visibleClassName={styles.aboutRevealVisible}
             threshold={0.15}
           >
-            <picture className={styles.aboutPicture}>
-              <source
-                media="(max-width: 640px)"
-                srcSet="/BB_Mobile_AboutUs_Section1.webp"
-              />
-
-              <img
-                src="/BB_Web_AboutUs_Section1_Text.webp"
-                alt="About Building Beyond 2032"
-                className={styles.aboutOverlayImage}
-              />
-            </picture>
+            <img
+              src="/BB_Web_AboutUs_Section1_Text.webp"
+              alt="About Building Beyond 2032"
+              className={styles.aboutOverlayImage}
+            />
           </RevealOnScroll>
         </div>
+
+        {/* Mobile flattened image */}
+        <RevealOnScroll
+          className={styles.aboutMobileReveal}
+          visibleClassName={styles.aboutMobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_AboutUs_Section1.webp"
+            alt="About Building Beyond 2032"
+            className={styles.aboutMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
       {/* =====================================================
           SECTION 2
+
+          Desktop:
+          Static CSS background + animated overlay
+
+          Mobile:
+          Single flattened mobile image
           ===================================================== */}
       <section
         className={`${styles.aboutSection} ${styles.aboutSectionTwo}`}
       >
+        {/* Desktop overlay */}
         <div className={styles.aboutOverlayContent}>
           <RevealOnScroll
             className={styles.aboutReveal}
             visibleClassName={styles.aboutRevealVisible}
             threshold={0.15}
           >
-            <picture className={styles.aboutPicture}>
-              <source
-                media="(max-width: 640px)"
-                srcSet="/BB_Mobile_AboutUs_Section2.webp"
-              />
-
-              <img
-                src="/BB_Web_AboutUs_Section2_Text.webp"
-                alt="Building a lasting workforce legacy for Queensland"
-                className={styles.aboutOverlayImage}
-              />
-            </picture>
+            <img
+              src="/BB_Web_AboutUs_Section2_Text.webp"
+              alt="Building a lasting workforce legacy for Queensland"
+              className={styles.aboutOverlayImage}
+            />
           </RevealOnScroll>
         </div>
+
+        {/* Mobile flattened image */}
+        <RevealOnScroll
+          className={styles.aboutMobileReveal}
+          visibleClassName={styles.aboutMobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_AboutUs_Section2.webp"
+            alt="Building a lasting workforce legacy for Queensland"
+            className={styles.aboutMobileImage}
+          />
+        </RevealOnScroll>
       </section>
 
       {/* =====================================================
@@ -103,48 +126,54 @@ export default function AboutUsPage() {
             visibleClassName={styles.aboutBannerRevealVisible}
             threshold={0.15}
           >
-            <picture className={styles.aboutBannerPicture}>
-              <source
-                media="(max-width: 640px)"
-                srcSet="/BB_Web_Concept_S1.5_Overlay.webp"
-              />
-
-              <img
-                src="/BB_Web_Concept_S1.5_Overlay.webp"
-                alt="Building Beyond 2032"
-                className={styles.aboutBannerImage}
-              />
-            </picture>
+            <img
+              src="/BB_Web_Concept_S1.5_Overlay.webp"
+              alt="Building Beyond 2032"
+              className={styles.aboutBannerImage}
+            />
           </RevealOnScroll>
         </div>
       </section>
 
       {/* =====================================================
           SECTION 3
+
+          Desktop:
+          Static CSS background + animated overlay
+
+          Mobile:
+          Single flattened mobile image
           ===================================================== */}
       <section
         className={`${styles.aboutSection} ${styles.aboutSectionThree}`}
       >
+        {/* Desktop overlay */}
         <div className={styles.aboutOverlayContent}>
           <RevealOnScroll
             className={styles.aboutReveal}
             visibleClassName={styles.aboutRevealVisible}
             threshold={0.15}
           >
-            <picture className={styles.aboutPicture}>
-              <source
-                media="(max-width: 640px)"
-                srcSet="/BB_Mobile_AboutUs_Section3.webp"
-              />
-
-              <img
-                src="/BB_Web_AboutUs_Section3_Text.webp"
-                alt="Building Beyond 2032 opportunities for Queensland workers"
-                className={styles.aboutOverlayImage}
-              />
-            </picture>
+            <img
+              src="/BB_Web_AboutUs_Section3_Text.webp"
+              alt="Building Beyond 2032 opportunities for Queensland workers"
+              className={styles.aboutOverlayImage}
+            />
           </RevealOnScroll>
         </div>
+
+        {/* Mobile flattened image */}
+        <RevealOnScroll
+          className={styles.aboutMobileReveal}
+          visibleClassName={styles.aboutMobileRevealVisible}
+          threshold={0.12}
+        >
+          <img
+            src="/BB_Mobile_AboutUs_Section3.webp"
+            alt="Building Beyond 2032 opportunities for Queensland workers"
+            className={styles.aboutMobileImage}
+          />
+        </RevealOnScroll>
       </section>
     </>
   );
