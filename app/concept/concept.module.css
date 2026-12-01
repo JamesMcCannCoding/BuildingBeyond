@@ -149,7 +149,7 @@
 }
 
 .conceptSectionOneContent {
-  width: 100%;
+  width: 50%;
   max-width: 1500px;
 
   display: flex;
@@ -628,11 +628,17 @@
     padding: 36px 24px;
   }
 
-  .conceptSectionOneTextImage {
-    width: min(96vw, 1000px);
+    .conceptSectionOneContent {
+      width: 85%;
+      max-width: 1000px;
+    }
 
-    max-height: 560px;
-  }
+    .conceptSectionOneTextImage {
+      width: 100%;
+      max-height: 548px;
+
+      object-fit: contain;
+    }
 
 
   /* -------------------------------------------------------
