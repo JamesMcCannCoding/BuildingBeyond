@@ -467,6 +467,8 @@
   }
 }
 
+
+
 /* =========================================================
    TABLET / LARGE MOBILE
    431px to 768px
@@ -477,7 +479,7 @@
     --hero-image-width: min(100vw, 1320px);
     --hero-image-scale: 1.5;
     --hero-button-width: min(58vw, 420px);
-    --hero-button-bottom: 3%;
+    --hero-button-bottom: 16%;
   }
 
   .thirdHeroSection {
@@ -561,7 +563,7 @@
     width: var(--hero-button-width);
     min-width: 0;
 
-    margin-top: -4px;
+    margin-top: -32px;
 
     transform: scale(var(--hero-button-scale));
     transform-origin: center center;
@@ -651,6 +653,12 @@
     --hero-button-bottom: 8%;
 
     --hero-heading-y: 0px;
+  }
+}
+
+@media (min-width: 431px) and (max-width: 480px) {
+  .heroSection {
+    --hero-button-bottom: 0%;
   }
 }
 
