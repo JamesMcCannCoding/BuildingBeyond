@@ -57,6 +57,13 @@ export default function Home() {
       </section>
 
       <section className={styles.carouselSection}>
+        {/* Always-visible background */}
+        <div
+          className={styles.carouselBackground}
+          aria-hidden="true"
+        />
+
+        {/* Animated carousel overlay */}
         <RevealOnScroll
           className={styles.carouselSectionInner}
           visibleClassName={styles.carouselRevealVisible}

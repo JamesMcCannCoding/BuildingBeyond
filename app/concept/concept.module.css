@@ -1,7 +1,7 @@
 /* =========================================================
    CONCEPT PAGE
 
-   Sections:
+   PAGE ORDER:
    1
    1.5
    2
@@ -10,13 +10,15 @@
    4
    5
 
-   Desktop:
-   - CSS backgrounds remain static
-   - Overlay images animate with RevealOnScroll
+   DESKTOP:
+   - Static CSS backgrounds
+   - Separate animated overlays
+   - Main sections use scroll snap
 
-   Mobile:
-   - Flattened mobile images animate with RevealOnScroll
-   - Banner backgrounds remain static
+   MOBILE:
+   - Flattened mobile artwork
+   - Mobile scroll snap disabled
+   - Banner backgrounds remain separate
    ========================================================= */
 
 
@@ -38,13 +40,18 @@
 .conceptSectionThreeMobileImage,
 .conceptSectionFourMobileImage,
 .conceptSectionFiveMobileImage {
-  height: auto;
+  display: block;
+
   max-width: 100%;
+  height: auto;
+
+  margin: 0;
+  padding: 0;
 }
 
 
 /* =========================================================
-   SHARED FULL-SCREEN SECTIONS
+   SHARED MAIN DESKTOP SECTIONS
    ========================================================= */
 
 .conceptSectionOne,
@@ -54,7 +61,18 @@
   position: relative;
 
   width: 100%;
+
+  /*
+    IMPORTANT:
+    Section height is contained inside the box.
+    Padding will never make these sections taller.
+  */
+  height: var(--section-height);
   min-height: var(--section-height);
+
+  margin: 0;
+
+  box-sizing: border-box;
 
   background-color: #000;
   background-size: cover;
@@ -98,7 +116,7 @@
 }
 
 
-/* Sections 2 and 3 are left aligned */
+/* Sections 2 + 3 are left aligned */
 
 .conceptSectionTwoContent .desktopReveal,
 .conceptSectionThreeContent .desktopReveal {
@@ -108,7 +126,7 @@
 
 /* =========================================================
    MOBILE REVEAL
-   Hidden above 640px
+   Hidden above mobile breakpoint
    ========================================================= */
 
 .mobileReveal {
@@ -118,8 +136,6 @@
 
 /* =========================================================
    SECTION 1
-   Desktop: static background + animated overlay
-   Mobile: animated flattened image
    ========================================================= */
 
 .conceptSectionOne {
@@ -142,12 +158,8 @@
 }
 
 .conceptSectionOneTextImage {
-  display: block;
-
   width: min(94vw, 1350px);
-  max-width: 100%;
 
-  height: auto;
   max-height: calc(var(--section-height) - 64px);
 
   object-fit: contain;
@@ -161,7 +173,6 @@
 
 /* =========================================================
    SECTION 1.5
-   Static green banner background + animated overlay
    ========================================================= */
 
 .conceptSectionOneFive {
@@ -174,12 +185,17 @@
   align-items: center;
   justify-content: center;
 
+  margin: 0;
+
   padding:
     clamp(18px, 2.5vw, 34px)
     clamp(20px, 5vw, 72px);
 
+  box-sizing: border-box;
+
   background-color: #c6ea2f;
   background-image: url("/BB_Web_Contact_Banner_BG.webp");
+
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -199,12 +215,7 @@
 }
 
 .conceptSectionOneFiveTextImage {
-  display: block;
-
   width: min(92vw, 1180px);
-  max-width: 100%;
-
-  height: auto;
 
   object-fit: contain;
   object-position: center center;
@@ -213,8 +224,6 @@
 
 /* =========================================================
    SECTION 2
-   Desktop: static background + animated overlay
-   Mobile: animated flattened image
    ========================================================= */
 
 .conceptSectionTwo {
@@ -231,22 +240,18 @@
 
 .conceptSectionTwoContent {
   width: 100%;
-  max-width: 100%;
 
   display: flex;
   align-items: center;
   justify-content: flex-start;
 
   padding-left: clamp(20px, 4vw, 80px);
+
+  box-sizing: border-box;
 }
 
 .conceptSectionTwoTextImage {
-  display: block;
-
   width: min(60vw, 1200px);
-  max-width: 100%;
-
-  height: auto;
 
   object-fit: contain;
   object-position: center center;
@@ -259,7 +264,6 @@
 
 /* =========================================================
    SECTION 2.5
-   Static green banner background + animated overlay
    ========================================================= */
 
 .conceptSectionTwoFive {
@@ -272,12 +276,17 @@
   align-items: center;
   justify-content: center;
 
+  margin: 0;
+
   padding:
     clamp(18px, 2.5vw, 34px)
     clamp(20px, 5vw, 72px);
 
+  box-sizing: border-box;
+
   background-color: #c6ea2f;
   background-image: url("/BB_Web_Contact_Banner_BG.webp");
+
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -297,12 +306,7 @@
 }
 
 .conceptSectionTwoFiveTextImage {
-  display: block;
-
   width: min(92vw, 1180px);
-  max-width: 100%;
-
-  height: auto;
 
   object-fit: contain;
   object-position: center center;
@@ -311,8 +315,10 @@
 
 /* =========================================================
    SECTION 3
-   Desktop: static background + animated overlay
-   Mobile: animated flattened image
+
+   IMPORTANT:
+   Section 3 finishes exactly at its section boundary.
+   No bottom margin or extra height.
    ========================================================= */
 
 .conceptSectionThree {
@@ -320,26 +326,12 @@
   align-items: center;
   justify-content: flex-start;
 
-  width: 100%;
-
-  height: var(--section-height);
-  min-height: var(--section-height);
-
+  margin: 0;
   padding:
     clamp(24px, 4vw, 56px)
     clamp(28px, 5vw, 80px);
 
-  box-sizing: border-box;
-
   background-image: url("/BB_Web_Concept_S3_BG.webp");
-  background-size: cover;
-  background-position: center center;
-  background-repeat: no-repeat;
-
-  overflow: hidden;
-
-  scroll-snap-align: start;
-  scroll-snap-stop: normal;
 }
 
 .conceptSectionThreeContent {
@@ -352,6 +344,8 @@
   align-items: center;
   justify-content: flex-start;
 
+  margin: 0;
+
   padding-left: clamp(16px, 3vw, 60px);
 
   box-sizing: border-box;
@@ -362,12 +356,8 @@
 }
 
 .conceptSectionThreeOverlayImage {
-  display: block;
-
   width: min(42vw, 680px);
-  max-width: 100%;
 
-  height: auto;
   max-height: calc(var(--section-height) - 100px);
 
   object-fit: contain;
@@ -378,9 +368,16 @@
     drop-shadow(0 20px 54px rgba(0, 0, 0, 0.7));
 }
 
+
 /* =========================================================
    SECTION 4
-   Static background + animated flow-chart overlay
+
+   IMPORTANT:
+   Begins immediately when Section 3 ends.
+
+   No margin.
+   No top spacer.
+   No extra section height.
    ========================================================= */
 
 .conceptSectionFour {
@@ -388,7 +385,16 @@
   align-items: center;
   justify-content: center;
 
-  padding: clamp(28px, 4vw, 60px);
+  margin: 0;
+
+  /*
+    Less vertical padding than before.
+    This prevents the top of Section 4 looking like
+    a separate empty black region.
+  */
+  padding:
+    clamp(12px, 2vw, 28px)
+    clamp(24px, 4vw, 60px);
 
   background-image: url("/BB_FindWorkBG1.webp");
 }
@@ -397,19 +403,31 @@
   width: 100%;
   max-width: 1500px;
 
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+  padding: 0;
+
+  box-sizing: border-box;
+}
+
+.conceptSectionFourContent .desktopReveal {
+  width: 100%;
+  height: 100%;
+
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .conceptSectionFourOverlayImage {
-  display: block;
-
   width: min(88vw, 1050px);
-  max-width: 100%;
 
-  height: auto;
-  max-height: calc(var(--section-height) - 80px);
+  max-height: calc(var(--section-height) - 48px);
 
   object-fit: contain;
   object-position: center center;
@@ -421,14 +439,30 @@
 
 
 /* =========================================================
+   EXPLICIT SECTION 3 → 4 SEAM
+
+   Prevents any inherited spacing from producing
+   a visible gap between these sections.
+   ========================================================= */
+
+.conceptSectionThree {
+  margin-bottom: 0;
+}
+
+.conceptSectionFour {
+  margin-top: 0;
+}
+
+
+/* =========================================================
    SECTION 5
-   Desktop image + mobile image both animated
    ========================================================= */
 
 .conceptSectionFive {
   position: relative;
 
   width: 100%;
+  height: var(--section-height);
   min-height: var(--section-height);
 
   display: flex;
@@ -437,6 +471,8 @@
 
   margin: 0;
   padding: 0;
+
+  box-sizing: border-box;
 
   background: #000;
 
@@ -448,6 +484,7 @@
 
 .sectionFiveDesktopReveal {
   width: 100%;
+  height: 100%;
 
   display: flex;
   align-items: center;
@@ -455,12 +492,8 @@
 }
 
 .conceptSectionFiveDesktopImage {
-  display: block;
-
   width: 100%;
-  max-width: 100%;
 
-  height: auto;
   max-height: var(--section-height);
 
   object-fit: contain;
@@ -510,6 +543,7 @@
   }
 }
 
+
 @keyframes conceptMobileReveal {
   from {
     opacity: 0;
@@ -531,6 +565,7 @@
 
 /* =========================================================
    LARGE DESKTOP
+   1400px+
    ========================================================= */
 
 @media (min-width: 1400px) {
@@ -543,11 +578,6 @@
 
   .conceptSectionThreeContent {
     max-width: 1600px;
-  }
-
-  .conceptSectionThreeOverlayImage {
-    width: min(40vw, 720px);
-    max-height: calc(var(--section-height) - 110px);
   }
 
   .conceptSectionOneTextImage {
@@ -563,12 +593,20 @@
     width: min(58vw, 1250px);
   }
 
+  /*
+    Only ONE Section 3 large-desktop override.
+    The previous CSS contained competing values.
+  */
   .conceptSectionThreeOverlayImage {
-    width: min(46vw, 850px);
+    width: min(40vw, 720px);
+
+    max-height: calc(var(--section-height) - 110px);
   }
 
   .conceptSectionFourOverlayImage {
     width: min(84vw, 1120px);
+
+    max-height: calc(var(--section-height) - 48px);
   }
 }
 
@@ -584,6 +622,7 @@
      ------------------------------------------------------- */
 
   .conceptSectionOne {
+    height: 620px;
     min-height: 620px;
 
     padding: 36px 24px;
@@ -591,6 +630,8 @@
 
   .conceptSectionOneTextImage {
     width: min(96vw, 1000px);
+
+    max-height: 560px;
   }
 
 
@@ -614,6 +655,7 @@
      ------------------------------------------------------- */
 
   .conceptSectionTwo {
+    height: 620px;
     min-height: 620px;
 
     padding: 36px 28px;
@@ -625,6 +667,8 @@
 
   .conceptSectionTwoTextImage {
     width: min(54vw, 620px);
+
+    max-height: 560px;
   }
 
 
@@ -648,6 +692,7 @@
      ------------------------------------------------------- */
 
   .conceptSectionThree {
+    height: 620px;
     min-height: 620px;
 
     padding: 36px 28px;
@@ -659,22 +704,30 @@
 
   .conceptSectionThreeOverlayImage {
     width: min(54vw, 620px);
+
+    max-height: 540px;
   }
 
 
   /* -------------------------------------------------------
      Section 4
+
+     Exact 620px section so it directly follows Section 3.
      ------------------------------------------------------- */
 
   .conceptSectionFour {
+    height: 620px;
     min-height: 620px;
 
-    padding: 30px 22px;
+    padding:
+      14px
+      22px;
   }
 
   .conceptSectionFourOverlayImage {
     width: min(92vw, 820px);
-    max-height: 560px;
+
+    max-height: 590px;
   }
 
 
@@ -683,6 +736,7 @@
      ------------------------------------------------------- */
 
   .conceptSectionFive {
+    height: 620px;
     min-height: 620px;
 
     padding: 24px 20px;
@@ -690,6 +744,7 @@
 
   .conceptSectionFiveDesktopImage {
     width: min(90vw, 900px);
+
     max-height: 570px;
   }
 }
@@ -698,17 +753,13 @@
 /* =========================================================
    MOBILE
    640px AND BELOW
-
-   - Desktop content hidden
-   - Mobile flattened images animated
-   - CSS backgrounds removed from normal sections
-   - Green banner backgrounds remain static
-   - Scroll snap disabled
    ========================================================= */
 
 @media (max-width: 640px) {
   /* -------------------------------------------------------
-     Shared mobile section reset
+     MOBILE SECTION RESET
+
+     Flattened images determine the section height.
      ------------------------------------------------------- */
 
   .conceptSectionOne,
@@ -719,12 +770,16 @@
   .conceptSectionFour,
   .conceptSectionFive {
     width: 100%;
-    min-height: auto;
+
+    height: auto;
+    min-height: 0;
 
     display: block;
 
     margin: 0;
     padding: 0;
+
+    box-sizing: border-box;
 
     background-image: none;
     background-color: transparent;
@@ -737,7 +792,7 @@
 
 
   /* -------------------------------------------------------
-     Hide desktop content / reveal wrappers
+     HIDE DESKTOP CONTENT
      ------------------------------------------------------- */
 
   .conceptSectionOneContent,
@@ -752,13 +807,16 @@
 
 
   /* -------------------------------------------------------
-     MOBILE REVEAL SYSTEM
+     MOBILE REVEAL
      ------------------------------------------------------- */
 
   .mobileReveal {
     display: block;
 
     width: 100%;
+
+    margin: 0;
+    padding: 0;
 
     opacity: 0;
 
@@ -780,7 +838,7 @@
 
 
   /* -------------------------------------------------------
-     Standard flattened mobile images
+     STANDARD FLATTENED MOBILE IMAGES
      ------------------------------------------------------- */
 
   .conceptSectionOneMobileImage,
@@ -792,6 +850,7 @@
 
     width: 100%;
     max-width: none;
+
     height: auto;
 
     margin: 0;
@@ -802,19 +861,17 @@
   }
 
 
-  /* -------------------------------------------------------
-     SECTION 1.5 + 2.5 MOBILE BANNERS
-
-     Both banners use exactly the same dimensions.
-     Their CSS background remains static.
-     Only the overlay artwork animates.
-     ------------------------------------------------------- */
+  /* =======================================================
+     MOBILE BANNERS
+     Sections 1.5 + 2.5
+     ======================================================= */
 
   .conceptSectionOneFive,
   .conceptSectionTwoFive {
     position: relative;
 
     width: 100%;
+
     height: clamp(72px, 20vw, 90px);
     min-height: 0;
 
@@ -823,6 +880,7 @@
     justify-content: center;
 
     margin: 0;
+
     padding: 6px 10px;
 
     background-color: #c6ea2f;
@@ -836,7 +894,7 @@
   }
 
 
-  /* Banner Reveal wrappers */
+  /* Banner reveal wrappers */
 
   .conceptSectionOneFive .mobileReveal,
   .conceptSectionTwoFive .mobileReveal {
@@ -849,7 +907,7 @@
   }
 
 
-  /* Banner images */
+  /* Banner artwork */
 
   .conceptSectionOneFiveMobileImage,
   .conceptSectionTwoFiveMobileImage {
@@ -877,23 +935,19 @@
     width: 100%;
   }
 
-/* -------------------------------------------------------
-   MOBILE WATERFALL REVEAL TIMING
 
-   Section 1:
-   starts normally
+  /* =======================================================
+     MOBILE WATERFALL REVEAL TIMING
 
-   Section 1.5:
-   starts when Section 1 finishes
+     Section 1
+       ↓
+     Section 1.5
+       ↓
+     Section 2
 
-   Section 2:
-   starts when Section 1.5 finishes
+     Section 3 onward uses normal RevealOnScroll.
+     ======================================================= */
 
-   Section 3 and all remaining sections:
-   normal RevealOnScroll timing
-   ------------------------------------------------------- */
-
-  /* Default mobile reveal */
   .mobileRevealVisible {
     animation:
       conceptMobileReveal
@@ -904,31 +958,21 @@
   }
 
 
-  /* -------------------------------------------------------
-    SECTION 1
-    Starts immediately
-    ------------------------------------------------------- */
+  /* Section 1 */
 
   .conceptSectionOne .mobileRevealVisible {
     animation-delay: 0.05s;
   }
 
 
-  /* -------------------------------------------------------
-    SECTION 1.5
-    Section 1 takes 0.9s to complete
-    ------------------------------------------------------- */
+  /* Section 1.5 */
 
   .conceptSectionOneFive .mobileRevealVisible {
     animation-delay: 0.6s;
   }
 
 
-  /* -------------------------------------------------------
-    SECTION 2
-    Section 1 = 0.9s
-    Section 1.5 = 0.9s
-    ------------------------------------------------------- */
+  /* Section 2 */
 
   .conceptSectionTwo .mobileRevealVisible {
     animation-delay: 1.2s;
@@ -944,6 +988,7 @@
   .desktopReveal,
   .mobileReveal {
     opacity: 1;
+
     transform: none;
   }
 
