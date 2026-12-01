@@ -365,9 +365,9 @@
   --hero-image-height: auto;
   --hero-image-max-height: 100%;
   --hero-image-max-width: none;
-  --hero-overlay-padding: 24px;
+  --hero-overlay-padding: 2px;
   --hero-picture-scale: 1.2;
-
+  
   position: relative;
 
   background-image: url("/BB_Web_Dark_BG.webp");
@@ -431,6 +431,10 @@
 
   display: block;
   pointer-events: none;
+}
+
+.seventhHeroOverlay {
+  left: 3vw;
 }
 
 /* =========================================================
